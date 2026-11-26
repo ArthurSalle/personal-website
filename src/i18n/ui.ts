@@ -39,10 +39,8 @@ export const ui = {
     "case.appStore": "Download on the App Store",
     "case.googlePlay": "Get it on Google Play",
     "contact.title": "Get in touch",
-    "contact.text":
-      "A project, an opportunity, or just want to talk? Book a slot, or",
-    "contact.email": "send me an email",
-    "contact.book": "Book a call",
+    "contact.text": "A project, an opportunity, or just want to talk?",
+    "contact.email": "Send me an email",
   },
   fr: {
     "meta.title": "Arthur Sallé | Product Engineer · Fullstack TypeScript",
@@ -77,10 +75,8 @@ export const ui = {
     "case.appStore": "Télécharger dans l’App Store",
     "case.googlePlay": "Disponible sur Google Play",
     "contact.title": "Contact",
-    "contact.text":
-      "Un projet, une opportunité, ou juste envie d'échanger ? Réservez un créneau, ou",
-    "contact.email": "écrivez-moi",
-    "contact.book": "Réserver un créneau",
+    "contact.text": "Un projet, une opportunité, ou juste envie d'échanger ?",
+    "contact.email": "Écrivez-moi",
   },
 } as const;
 

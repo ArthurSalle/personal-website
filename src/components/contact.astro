@@ -1,12 +1,10 @@
 ---
 import { getLocale, useTranslations } from "@/i18n/ui";
-import LinkButton from "./ui/link-button.astro";
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 
 const email = "arthur.salle95@gmail.com";
-const bookingUrl = "https://cal.eu/arthursalle/meeting";
 ---
 
 <div class="flex w-full max-w-xl flex-col gap-4">
@@ -22,6 +20,4 @@ const bookingUrl = "https://cal.eu/arthursalle/meeting";
       >{t("contact.email")}</a
     >.
   </p>
-
-  <LinkButton href={bookingUrl}>{t("contact.book")}</LinkButton>
 </div>
