@@ -1,0 +1,52 @@
+---
+import type { Locale } from "@/i18n/ui";
+import ArchitectureDiagram from "./ui/architecture-diagram.astro";
+
+type Props = {
+  locale: Locale;
+};
+
+const { locale } = Astro.props;
+
+const copy = {
+  fr: {
+    architecture: "Architecture technique",
+    sharedCode:
+      "Une architecture en monorepo permettant de partager les types, les contrats d'API et certaines règles métier entre les applications.",
+    connections:
+      "L’application mobile et l’administration envoient leurs requêtes tRPC au backend. Le site marketing est indépendant. Le backend utilise PostgreSQL et Redis et reçoit les données sportives du service de scraping.",
+    admin: "Administration",
+    marketing: "Site marketing",
+    database: "Base de données",
+    realtime: "Temps réel",
+  },
+  en: {
+    architecture: "Technical architecture",
+    sharedCode:
+      "A monorepo architecture with shared types, API contracts and business logic across applications.",
+    connections:
+      "The mobile app and admin dashboard send tRPC requests to the backend. The marketing site is independent. The backend uses PostgreSQL and Redis and receives sports data from the scraping service.",
+    admin: "Admin",
+    marketing: "Marketing site",
+    database: "Database",
+    realtime: "Real time",
+  },
+}[locale];
+---
+
+<ArchitectureDiagram
+  title={copy.architecture}
+  caption={copy.sharedCode}
+  connections={copy.connections}
+  clients={[
+    { title: "Mobile", technology: "React Native · Expo", icon: "mobile" },
+    { title: copy.admin, technology: "React", icon: "dashboard" },
+  ]}
+  backend={{ title: "Backend", technology: "Hono · tRPC", icon: "backend" }}
+  services={[
+    { title: copy.database, technology: "PostgreSQL", icon: "database" },
+    { title: copy.realtime, technology: "Redis", icon: "realtime" },
+    { title: "Scraping", technology: "Python", icon: "scraper" },
+  ]}
+  standalone={{ title: copy.marketing, technology: "Astro", icon: "website" }}
+/>

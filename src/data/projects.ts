@@ -8,7 +8,7 @@ import WetennixPreview from "@/assets/c-wetennix.png";
 import VoilaPreview from "@/assets/c-voila.webp";
 import type { ImageMetadata } from "astro";
 
-import type { LocalizedList, LocalizedText } from "@/i18n/ui";
+import type { LocalizedText } from "@/i18n/ui";
 
 export type CaseStudy = {
   slug: string;
@@ -28,14 +28,13 @@ export type CaseStudy = {
   /** Pastille affichée sur la carte et l'étude de cas (ex. « Projet perso ») */
   label?: LocalizedText;
   tagline: LocalizedText;
-  context: LocalizedText;
+  context?: LocalizedText;
   role: LocalizedText;
   metrics?: {
-    value: string;
-    label: LocalizedText;
-  }[];
-  decisions?: LocalizedList;
-  highlights: LocalizedList;
+    title?: LocalizedText;
+    items: { value: LocalizedText; label: LocalizedText }[];
+  };
+  achievements: { title: LocalizedText; description: LocalizedText }[];
   stack: string[];
 };
 
@@ -43,20 +42,6 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "wetennix",
     title: "WeTennix",
-    metrics: [
-      {
-        value: "6 300+",
-        label: { fr: "Comptes migrés", en: "Migrated accounts" },
-      },
-      {
-        value: "17 841",
-        label: { fr: "Matchs intégrés", en: "Matches integrated" },
-      },
-      {
-        value: "445",
-        label: { fr: "Tournois référencés", en: "Tournaments indexed" },
-      },
-    ],
     url: "https://wetennix.com/",
     stores: {
       appStore:
@@ -75,60 +60,112 @@ export const caseStudies: CaseStudy[] = [
       fr: "Fantasy tennis, disponible sur l’App Store et Google Play",
     },
     context: {
-      en: "A fantasy tennis game: users build a team of real ATP/WTA players for real tournaments, apply bonuses, score points from real results and compete in leagues. Public product on mobile, admin console on web.",
-      fr: "Un fantasy game tennis : les utilisateurs composent une équipe de vrais joueurs ATP/WTA pour de vrais tournois, appliquent des bonus, marquent des points selon les résultats réels et s'affrontent en ligues. Produit grand public sur mobile, console admin sur web.",
+      fr: "Refonte d'une application de fantasy tennis dans laquelle les utilisateurs composent leurs équipes et s'affrontent en ligue à partir des résultats réels des circuits ATP et WTA.",
+      en: "A rebuild of a fantasy tennis app where users build teams and compete in leagues based on real ATP and WTA results.",
     },
     role: {
-      en: "Complete takeover of an existing product, already live with its users: migrating the whole stack and the accounts, rebuilding the game logic, shipping a new mobile app and automating the tennis data ingestion. An end-to-end scope, from the database to the mobile app and its release on both stores. My first mobile app published on the App Store and Google Play.",
-      fr: "Reprise complète d'un produit existant, déjà en production avec ses utilisateurs : migration de toute la stack et des comptes, refonte de la logique de jeu, nouvelle app mobile et ingestion automatisée des données tennis. Un périmètre de bout en bout, de la base de données jusqu'à l'app mobile et sa publication sur les deux stores. Ma première app mobile publiée sur l’App Store et Google Play.",
+      fr: "J'ai pris en charge la refonte complète de la plateforme, du cadrage produit à la conception technique, en passant par le développement fullstack et la mise en production sur iOS et Android.",
+      en: "I took ownership of the platform rebuild, from product scoping and technical design to full-stack development and release on iOS and Android.",
     },
-    decisions: {
-      en: [
-        "Project taken over from a Firebase V1 with an Ionic/Angular mobile app built on Capacitor, fully migrated to a Node, tRPC and PostgreSQL stack",
-        "Existing users carried over without friction: V1 accounts move to the new auth system with no password reset",
-        "Documented benchmarks of tennis data sources before choosing the scraping strategy",
-        "New version shipped to production: a new game mode, richer content and a monetization system",
-      ],
-      fr: [
-        "Projet repris d'une V1 Firebase avec une app mobile Ionic/Angular sous Capacitor, entièrement migré vers une stack Node, tRPC et PostgreSQL",
-        "Utilisateurs existants embarqués sans friction : les comptes de la V1 basculent vers le nouveau système d'auth sans reset de mot de passe",
-        "Benchmarks documentés des sources de données tennis avant de choisir la stratégie de scraping",
-        "Nouvelle version mise en production : nouveau mode de jeu, contenu enrichi et système de monétisation",
+    metrics: {
+      title: { fr: "WeTennix en chiffres", en: "WeTennix in numbers" },
+      items: [
+        {
+          value: { fr: "8 900+", en: "8,900+" },
+          label: { fr: "Comptes enregistrés", en: "Registered accounts" },
+        },
+        {
+          value: { fr: "2 000+", en: "2,000+" },
+          label: {
+            fr: "Nouveaux inscrits en 30 jours",
+            en: "New sign-ups in 30 days",
+          },
+        },
+        {
+          value: { fr: "7 700+", en: "7,700+" },
+          label: {
+            fr: "Équipes validées en 30 jours",
+            en: "Teams confirmed in 30 days",
+          },
+        },
+        {
+          value: { fr: "200+", en: "200+" },
+          label: { fr: "Ligues ouvertes", en: "Open leagues" },
+        },
+        {
+          value: { fr: "420+", en: "420+" },
+          label: {
+            fr: "Éditions de tournois couvertes",
+            en: "Tournament editions covered",
+          },
+        },
+        {
+          value: { fr: "16 000+", en: "16,000+" },
+          label: { fr: "Matchs traités", en: "Matches processed" },
+        },
       ],
     },
-    highlights: {
-      en: [
-        "Monorepo with 4 apps (web, mobile, API, marketing) plus a Python scraper in production",
-        "Jobs, crons and scraping powering the tennis data ingestion",
-        "Real-time messaging within leagues, powered by WebSocket and Redis Pub/Sub",
-        "Mobile app built with Expo, deployed through EAS and available on the App Store and Google Play",
-        "Web deployed on Cloudflare Workers, API on Railway, tests colocated in 3 workspaces",
-      ],
-      fr: [
-        "Monorepo de 4 apps (web, mobile, API, marketing) plus un scraper Python en production",
-        "Jobs, crons et scraping pour l'ingestion des données tennis",
-        "Messagerie en temps réel au sein des ligues, via WebSocket et Redis Pub/Sub",
-        "App mobile Expo, déployée via EAS et disponible sur l’App Store et Google Play",
-        "Web déployé sur Cloudflare Workers, API sur Railway, tests colocalisés dans 3 workspaces",
-      ],
-    },
+    achievements: [
+      {
+        title: {
+          fr: "Migration des comptes",
+          en: "Account migration",
+        },
+        description: {
+          fr: "Migration de 6 359 comptes de Firebase vers PostgreSQL et Better Auth, sans réinitialisation générale des mots de passe.",
+          en: "Migration of 6,359 accounts from Firebase to PostgreSQL and Better Auth without a platform-wide password reset.",
+        },
+      },
+      {
+        title: {
+          fr: "Moteur de jeu et données sportives",
+          en: "Game engine and sports data",
+        },
+        description: {
+          fr: "Refonte du moteur de scoring et automatisation de la collecte des résultats ATP et WTA.",
+          en: "Rebuilt the scoring engine and automated the collection of ATP and WTA results.",
+        },
+      },
+      {
+        title: {
+          fr: "Messagerie temps réel",
+          en: "Real-time messaging",
+        },
+        description: {
+          fr: "Conception et développement d'une messagerie de ligue avec WebSocket et Redis.",
+          en: "Designed and built league chat using WebSocket and Redis.",
+        },
+      },
+      {
+        title: {
+          fr: "Monétisation",
+          en: "Monetization",
+        },
+        description: {
+          fr: "Intégration de Stripe et RevenueCat pour la gestion des paiements, des abonnements et des achats intégrés.",
+          en: "Integrated Stripe and RevenueCat to manage payments, subscriptions and in-app purchases.",
+        },
+      },
+    ],
     stack: [
       "TypeScript",
       "React",
       "React Native",
       "Expo",
+      "Astro",
       "Hono",
       "tRPC",
-      "Better Auth",
-      "Drizzle",
       "PostgreSQL",
+      "Drizzle",
       "Redis",
       "WebSocket",
-      "Cloudflare",
-      "Railway",
+      "Python",
+      "Better Auth",
       "Stripe",
       "RevenueCat",
-      "TypeSafe AI",
+      "Railway",
+      "GitHub Actions",
+      "Expo EAS",
     ],
   },
   {
@@ -142,52 +179,42 @@ export const caseStudies: CaseStudy[] = [
       fr: "Coaching vidéo tennis par IA",
     },
     context: {
-      en: "A platform where tennis players film their strokes and receive AI-generated technical analysis and personalized coaching. Mobile app for players, web backoffice for admins.",
-      fr: "Une plateforme où les joueurs de tennis filment leurs gestes et reçoivent une analyse technique par IA et un coaching personnalisé. App mobile pour les joueurs, backoffice web pour les admins.",
+      fr: "Les joueurs filment un coup de tennis pour obtenir des conseils adaptés à leur jeu.",
+      en: "Players film a tennis stroke to get feedback tailored to their game.",
     },
     role: {
-      en: "Full development of the mobile app, the admin web app and the whole content chain: videos, generated copy and translations, frame extraction for thumbnails, lesson recommendations. The video analysis (player angle, recommendations based on tennis metrics) was built by the [IA LAB](https://ia-lab.fr/) studio, in close collaboration throughout the project.",
-      fr: "Développement complet de l'app mobile, de l'admin web et de toute la chaîne de contenu : vidéos, textes et traductions générés, extraction des frames pour les thumbnails, recommandation de leçons. L'analyse vidéo (angle du joueur, recommandations basées sur les métriques du tennis) a été développée par le studio [IA LAB](https://ia-lab.fr/), en collaboration continue tout au long du projet.",
+      fr: "J’ai développé l’application mobile, l’interface d’administration et la génération des conseils. [IA LAB](https://ia-lab.fr/) a réalisé l’analyse vidéo.",
+      en: "I built the mobile app, admin dashboard and feedback generation. [IA LAB](https://ia-lab.fr/) built the video analysis.",
     },
-    decisions: {
-      en: [
-        "Designed the 4-step coaching pipeline (AI analysis, frame extraction, coaching generation, delivery) with per-step retries and a cron safety net",
-        "Coaching text generated by Claude with structured output, using the player's last 3 sessions as context",
-        "Build-vs-buy R&D on multilingual video dubbing, documented with the trade-offs so the client could decide",
-      ],
-      fr: [
-        "Conception du pipeline de coaching en 4 étapes (analyse IA, extraction de frames, génération du coaching, livraison) avec retries par étape et filet de sécurité cron",
-        "Texte de coaching généré par Claude en sortie structurée, avec les 3 dernières sessions du joueur en contexte",
-        "R&D build-vs-buy sur le dubbing vidéo multilingue, documentée avec les trade-offs pour laisser le client trancher",
-      ],
-    },
-    highlights: {
-      en: [
-        "AI video analysis pipeline in production, with push notifications on completion",
-        "Lesson recommendations powered by a vector database",
-        "Mobile subscriptions via RevenueCat",
-        "3 languages (FR, EN, ES), with the coaching generated in the user's language",
-        "Monorepo Turborepo: Expo app, React backoffice, Convex backend, CI per app",
-        "Mobile app currently rolling out to the stores",
-      ],
-      fr: [
-        "Pipeline d'analyse vidéo IA en production, notifications push en fin de traitement",
-        "Recommandation de leçons via base de données vectorielle",
-        "Abonnements mobiles via RevenueCat",
-        "3 langues (FR, EN, ES), avec le coaching généré dans la langue de l'utilisateur",
-        "Monorepo Turborepo : app Expo, backoffice React, backend Convex, CI par app",
-        "App mobile en cours de déploiement sur les stores",
-      ],
-    },
+    achievements: [
+      {
+        title: {
+          fr: "Retour personnalisé",
+          en: "Personalized feedback",
+        },
+        description: {
+          fr: "Claude rédige le retour dans la langue du joueur en tenant compte de ses trois dernières séances.",
+          en: "Claude writes feedback in the player’s language using their last three sessions as context.",
+        },
+      },
+      {
+        title: {
+          fr: "Leçons recommandées",
+          en: "Lesson recommendations",
+        },
+        description: {
+          fr: "J’ai intégré une recherche vectorielle pour recommander des leçons adaptées aux points relevés dans la vidéo.",
+          en: "I integrated vector search to recommend lessons based on what the video analysis found.",
+        },
+      },
+    ],
     stack: [
       "TypeScript",
       "Expo",
       "React",
-      "TanStack Router",
       "Convex",
       "Claude API",
       "RevenueCat",
-      "Cloudflare",
     ],
   },
   {
@@ -201,51 +228,44 @@ export const caseStudies: CaseStudy[] = [
       fr: "La marketplace qui connecte le monde du tennis",
     },
     context: {
-      en: "Teamz connects tennis organizations with players and coaches: recruitment listings, applications, messaging, tournaments. The first version matched clubs and players. The V2 currently in development opens the platform to padel, coach profiles and new kinds of organizations: hotels, resorts, federations.",
-      fr: "Teamz met en relation les structures du tennis avec les joueurs et les coachs : annonces de recrutement, candidatures, messagerie, tournois. La première version connectait clubs et joueurs. La V2 en cours de développement ouvre la plateforme au padel, aux profils coach et à de nouveaux types de structures : hôtels, resorts, fédérations.",
+      fr: "Teamz aide les clubs et autres structures de tennis et de padel à recruter des joueurs et des coachs.",
+      en: "Teamz helps tennis and padel clubs and other organizations recruit players and coaches.",
     },
     role: {
-      en: "Fullstack development over the long run: from the V1 to the V2, with the API migration from Hono RPC to tRPC, coach profiles, padel and the freemium plans. Plus Stripe payments and a security audit along the way.",
-      fr: "Développement fullstack sur la durée : de la V1 à la V2, avec la migration de l'API de Hono RPC vers tRPC, les profils coach, le padel et le freemium. S'y ajoutent les paiements Stripe et un audit de sécurité au passage.",
+      fr: "J’ai travaillé en fullstack de la V1 à la V2 et mené la migration de l’API vers tRPC.",
+      en: "I worked across the stack from V1 to V2 and led the API migration to tRPC.",
     },
-    decisions: {
-      en: [
-        "V2 designed as a widening of the domain: padel, coach profiles, and organizations beyond clubs (hotels, resorts, federations)",
-        "API migration from Hono RPC to tRPC v11, written down as a design spec before any code",
-      ],
-      fr: [
-        "V2 pensée comme un élargissement du domaine : padel, profils coach, et des structures au-delà des clubs (hôtels, resorts, fédérations)",
-        "Migration de l'API de Hono RPC vers tRPC v11, posée dans une design spec avant d'écrire le code",
-      ],
-    },
-    highlights: {
-      en: [
-        "Stripe freemium plans, checkout and billing portal, signed webhooks (Stripe, Clerk, StreamChat)",
-        "Real-time messaging with Stream Chat",
-        "Full admin area: managing players, coaches and organizations, reports and moderation, supporting a managed offer where the Teamz team runs the search for coaches and players on behalf of organizations",
-        "V2 roadmap driven milestone by milestone on Linear (padel, coach, freemium, back office)",
-        "10 tRPC routers, ~25 web routes, preview deployments behind a dedicated proxy",
-        "End-to-end type safety: the web app only imports the emitted API types",
-      ],
-      fr: [
-        "Plans freemium Stripe, checkout et portail de facturation, webhooks signés (Stripe, Clerk, StreamChat)",
-        "Messagerie temps réel avec Stream Chat",
-        "Partie admin complète : gestion des joueurs, coachs et structures, signalements et modération, en soutien d'une offre pilotée où l'équipe Teamz gère la recherche de coachs et de joueurs pour les structures",
-        "Roadmap V2 pilotée milestone par milestone sur Linear (padel, coach, freemium, back office)",
-        "10 routers tRPC, ~25 routes web, preview deployments derrière un proxy dédié",
-        "Type-safety end-to-end : le web n'importe que les types émis par l'API",
-      ],
-    },
+    achievements: [
+      {
+        title: {
+          fr: "Recrutement et modération",
+          en: "Recruitment and moderation",
+        },
+        description: {
+          fr: "J’ai créé les profils des coachs et l’interface qui permet à Teamz de suivre les recrutements et de traiter les signalements.",
+          en: "I built coach profiles and the dashboard Teamz uses to track recruitment and review reports.",
+        },
+      },
+      {
+        title: {
+          fr: "Offres freemium et messagerie",
+          en: "Freemium plans and messaging",
+        },
+        description: {
+          fr: "J’ai intégré les abonnements Stripe et la messagerie temps réel avec Stream Chat.",
+          en: "I integrated Stripe subscriptions and real-time messaging with Stream Chat.",
+        },
+      },
+    ],
     stack: [
       "TypeScript",
-      "Bun",
       "React",
       "tRPC",
       "Hono",
       "Drizzle",
       "Neon",
       "Stripe",
-      "Fly.io",
+      "Stream Chat",
     ],
   },
   {
@@ -259,28 +279,26 @@ export const caseStudies: CaseStudy[] = [
       fr: "Refonte visuelle du dashboard créateurs",
     },
     context: {
-      en: "voilà is a travel app now focused on international eSIMs, trusted by more than 100,000 travelers. At the time of the mission, the product still revolved around travel guides written by creators: the team needed a visual overhaul of the creator dashboard, the space where a creator builds a guide, translates it into several languages and adds their recommendations, before the product later refocused on eSIMs.",
-      fr: "voilà est une app de voyage aujourd'hui centrée sur les eSIM internationales, utilisée par plus de 100 000 voyageurs. Au moment de la mission, le produit tournait encore autour de guides de voyage rédigés par des créateurs : l'équipe avait besoin d'une refonte visuelle du dashboard créateurs, l'espace où un créateur compose son guide, le traduit en plusieurs langues et y ajoute ses recommandations, avant le recentrage du produit sur l'eSIM.",
+      fr: "Avant le recentrage de voilà sur les eSIM, les créateurs utilisaient son interface pour publier des guides de voyage.",
+      en: "Before voilà focused on eSIMs, creators used its dashboard to publish travel guides.",
     },
     role: {
-      en: "A front-end mission within a team already in place: full visual overhaul of the creator dashboard, with every screen wired to the existing tRPC API, delivered on time and within the agreed scope. The stack was close to a familiar one, but the conventions, tooling and ways of working were the team's own.",
-      fr: "Mission front au sein d'une équipe déjà en place : refonte visuelle complète du dashboard créateurs, avec le branchement des écrans sur l'API tRPC existante, livrée dans les délais et le périmètre convenus. La stack était proche d'un terrain connu, mais les conventions, l'outillage et la façon de travailler étaient ceux de l'équipe.",
+      fr: "J’ai pris en charge la refonte front-end au sein de l’équipe existante.",
+      en: "I handled the front-end redesign as part of the existing team.",
     },
-    highlights: {
-      en: [
-        "Quick ramp-up in an existing codebase, following the team's conventions and workflows",
-        "Guide creation flow rebuilt end-to-end: writing, translations, recommendations",
-        "Mission delivered on schedule, without scope creep",
-        "Adapting to the team's processes and work habits",
-      ],
-      fr: [
-        "Montée en route rapide dans une codebase existante, en suivant les conventions et le workflow de l'équipe",
-        "Parcours de création de guide refondu de bout en bout : rédaction, traductions, recommandations",
-        "Mission livrée dans les temps, sans dérive de périmètre",
-        "Adaptation aux process et aux habitudes de travail de l'équipe",
-      ],
-    },
-    stack: ["TypeScript", "React", "tRPC", "shadcn/ui", "Tailwind"],
+    achievements: [
+      {
+        title: {
+          fr: "Création de guides",
+          en: "Guide creation",
+        },
+        description: {
+          fr: "J’ai refait les écrans de rédaction, de traduction et d’ajout de recommandations en conservant l’API tRPC existante.",
+          en: "I redesigned the writing, translation and recommendation screens using the existing tRPC API.",
+        },
+      },
+    ],
+    stack: ["TypeScript", "React", "tRPC", "shadcn/ui", "Tailwind CSS"],
   },
   {
     slug: "peer2park",
@@ -291,51 +309,40 @@ export const caseStudies: CaseStudy[] = [
       en: "P2P parking marketplace in Dubai",
       fr: "Marketplace P2P de parking à Dubaï",
     },
-    context: {
-      en: "A peer-to-peer marketplace connecting parking space owners and renters in Dubai: verified listings, location-based search, paid listing boosts.",
-      fr: "Une marketplace peer-to-peer entre propriétaires et locataires de places de parking à Dubaï : annonces vérifiées, recherche par localisation, boosts d'annonces payants.",
-    },
     role: {
-      en: "Fullstack development of the whole product, structured in domain modules: auth, listings, payment, user.",
-      fr: "Développement fullstack de l'ensemble du produit, structuré en modules par domaine métier : auth, annonces, paiement, utilisateur.",
+      fr: "J’ai développé la plateforme de location de bout en bout, avec une recherche de places sur carte.",
+      en: "I built the parking rental platform end to end, including map-based search.",
     },
-    decisions: {
-      en: [
-        "Full-stack SSR with React Router 7 as framework, tRPC end-to-end",
-        "Payment flow driven by Stripe, activating listings and boosts once the payment is confirmed",
-        "Listings moderated before going live: a moderator is notified, checks that the listing is genuine and decides on publication, a level of scrutiny required by Dubai's strict content rules",
-        "Domain-driven folder architecture to keep business logic navigable",
-      ],
-      fr: [
-        "SSR full-stack avec React Router 7 en framework, tRPC end-to-end",
-        "Flux de paiement piloté par Stripe, avec activation des annonces et des boosts une fois le paiement confirmé",
-        "Modération des annonces avant mise en ligne : un modérateur est prévenu, vérifie la véracité de l'annonce et décide de sa publication, un niveau d'exigence imposé par les règles strictes de Dubaï en matière de contenu",
-        "Architecture par domaines métier pour garder la logique business navigable",
-      ],
-    },
-    highlights: {
-      en: [
-        "Complete Stripe integration",
-        "Bilingual English / Arabic with full RTL support",
-        "Google Maps integration, image uploads with HEIC support",
-        "Deployed on Fly.io with preview environments",
-      ],
-      fr: [
-        "Intégration Stripe complète",
-        "Bilingue anglais / arabe avec support RTL complet",
-        "Intégration Google Maps, upload d'images avec support HEIC",
-        "Déployé sur Fly.io avec environnements de preview",
-      ],
-    },
+    achievements: [
+      {
+        title: {
+          fr: "Annonces et paiements",
+          en: "Listings and payments",
+        },
+        description: {
+          fr: "Les annonces sont vérifiées avant publication, et Stripe gère les paiements liés aux annonces et à leur mise en avant.",
+          en: "Listings are reviewed before publication. Stripe handles payments for paid listings and boosts.",
+        },
+      },
+      {
+        title: {
+          fr: "Version bilingue",
+          en: "Bilingual experience",
+        },
+        description: {
+          fr: "J’ai livré une interface en anglais et en arabe, avec une mise en page de droite à gauche.",
+          en: "I shipped the interface in English and Arabic, with right-to-left support.",
+        },
+      },
+    ],
     stack: [
       "TypeScript",
       "React Router 7",
       "tRPC",
-      "Drizzle",
       "PostgreSQL",
       "Stripe",
+      "Google Maps",
       "i18next",
-      "Fly.io",
     ],
   },
   {
@@ -355,39 +362,25 @@ export const caseStudies: CaseStudy[] = [
       fr: "App macOS native de surveillance des ports",
     },
     context: {
-      en: "A native macOS menu-bar app that watches listening TCP ports and reminds you to kill forgotten dev servers. Built for the AI-coding era, where agents spawn servers nobody remembers to stop.",
-      fr: "Une app macOS native (barre de menus) qui surveille les ports TCP en écoute et rappelle de tuer les serveurs de dev oubliés. Pensée pour l'ère du code assisté par IA, où les agents lancent des serveurs que personne n'arrête.",
+      fr: "Vigie affiche dans la barre de menus macOS les serveurs de développement laissés en écoute.",
+      en: "Vigie lists development servers that are still listening, right in the macOS menu bar.",
     },
     role: {
-      en: "A native macOS app, open source, taken end-to-end in a language outside my stack, through AI-driven development. I wrote the specs, made the architecture calls and reviewed every iteration, the agents wrote the Swift code.",
-      fr: "Une app macOS native, en open source, menée de bout en bout dans un langage hors de ma stack, en développement piloté par IA. J'ai écrit les specs, choisi l'architecture et validé chaque itération, les agents ont écrit le code Swift.",
+      fr: "J’ai conçu l’application open source et validé le code Swift produit avec des agents IA.",
+      en: "I designed the open-source app and reviewed the Swift implementation produced with coding agents.",
     },
-    decisions: {
-      en: [
-        "100% local and private: no network calls, no telemetry, no root privileges",
-        "Detects which AI agent or terminal spawned each process by walking the parent chain",
-        "Graceful kill strategy (SIGTERM then SIGKILL), system processes locked",
-      ],
-      fr: [
-        "100% local et privé : aucun appel réseau, zéro télémétrie, pas de privilèges root",
-        "Détecte quel agent IA ou terminal a lancé chaque process en remontant la chaîne parent",
-        "Kill gracieux (SIGTERM puis SIGKILL), process système verrouillés",
-      ],
-    },
-    highlights: {
-      en: [
-        "Swift 6 / SwiftUI, zero external dependencies, built with SwiftPM",
-        "Native notifications with inline Kill / Ignore actions",
-        "Near real-time rescan (5s), stale-port reminders, network-exposure warnings",
-        "CLI mode for scripting the scanner without the UI",
-      ],
-      fr: [
-        "Swift 6 / SwiftUI, zéro dépendance externe, build SwiftPM",
-        "Notifications natives avec actions inline Kill / Ignore",
-        "Rescan quasi temps réel (5 s), rappels de ports anciens, alertes d'exposition réseau",
-        "Mode CLI pour scripter le scanner sans l'UI",
-      ],
-    },
+    achievements: [
+      {
+        title: {
+          fr: "Identification et arrêt des serveurs",
+          en: "Identifying and stopping servers",
+        },
+        description: {
+          fr: "Vigie identifie le terminal ou l’agent à l’origine d’un serveur et permet de l’arrêter depuis une notification.",
+          en: "Vigie identifies the terminal or agent that started a server and lets you stop it from a notification.",
+        },
+      },
+    ],
     stack: ["Swift 6", "SwiftUI", "SwiftPM", "macOS"],
   },
   {
@@ -404,57 +397,39 @@ export const caseStudies: CaseStudy[] = [
       en: "Telegram assistant for a shared Obsidian vault",
       fr: "Assistant Telegram pour un vault Obsidian partagé",
     },
-    context: {
-      en: "A side project on unfamiliar ground: running a VPS, writing an agent harness by hand, plugging a model in through OpenRouter. The use case: an Obsidian vault shared with someone else, reachable anywhere, with no sync subscription. A single copy of the vault on the VPS, Telegram as the interface. Pepper reads and writes the Markdown notes, creates todos, assigns them and notifies the person concerned.",
-      fr: "Un side project sur un terrain que je ne connaissais pas : administrer un VPS, écrire un harness d'agent à la main, brancher un modèle via OpenRouter. Le cas d'usage : un vault Obsidian partagé avec un tiers, accessible de partout, sans abonnement de synchronisation. Une seule copie du vault sur le VPS, Telegram en interface. Pepper lit et écrit les notes Markdown, crée des todos, les assigne et notifie la personne concernée.",
-    },
     role: {
-      en: "Handled alone, end-to-end: spec and technical plan written before any code, then development, tests and the move to production on the VPS. The harness is written by hand rather than taken from a framework, which keeps control over what the model is allowed to do.",
-      fr: "Mené seul, de bout en bout : specs et plan technique écrits avant de coder, puis développement, tests et mise en production sur le VPS. Le harness est écrit à la main plutôt que repris d'un framework, ce qui garde le contrôle sur ce que le modèle peut faire.",
+      fr: "J’ai conçu, développé et mis en ligne l’assistant en solo.",
+      en: "I designed, built and deployed the assistant on my own.",
     },
-    decisions: {
-      en: [
-        "Tool surface kept to five tools (read, write, list notes, list assets, generate an image): no shell, no web access, no deletion",
-        "Zone partitioning enforced in the harness, paths validated: the model never reaches the other user's zone",
-        "No database: the Markdown files are the source of truth, written to Obsidian conventions (wikilinks, tags, frontmatter), so Obsidian Sync stays an option later",
-        "LLM behind a one-method interface: OpenRouter in production, a pre-recorded client in tests, model picked through an environment variable",
-        "The /status, /notes and /help commands answered without calling the model: immediate, no cost",
-      ],
-      fr: [
-        "Surface d'outils limitée à cinq tools (lire, écrire, lister les notes, lister les assets, générer une image) : pas de shell, pas d'accès web, pas de suppression",
-        "Cloisonnement des zones appliqué dans le harness, chemins validés : le modèle n'atteint jamais la zone de l'autre utilisateur",
-        "Pas de base de données : les fichiers Markdown font la source de vérité, aux conventions Obsidian (wikilinks, tags, frontmatter), donc Obsidian Sync reste une option plus tard",
-        "LLM derrière une interface à une seule méthode : OpenRouter en production, client pré-enregistré en test, modèle choisi par variable d'environnement",
-        "Commandes /status, /notes et /help traitées sans appel au modèle : immédiat et sans coût",
-      ],
-    },
-    highlights: {
-      en: [
-        "Tool-calling loop with conversation memory, running on Gemini Flash via OpenRouter",
-        "Assignment: the todo goes into the shared zone and the other user gets a direct message",
-        "Image generation, returned on Telegram and archived in the vault",
-        "Tests colocated per module (Vitest), CI on lint, typecheck, tests and build at every push",
-        "Continuous execution on a VPS under pm2, automatic restart, hardened SSH (keys, UFW, fail2ban)",
-        "Running costs of 5 to 8 € a month, spend cap set on the API from day one",
-      ],
-      fr: [
-        "Boucle de tool-calling avec mémoire de conversation, sur Gemini Flash via OpenRouter",
-        "Assignation : la todo part dans la zone partagée et l'autre utilisateur reçoit un message direct",
-        "Génération d'images, renvoyées sur Telegram et archivées dans le vault",
-        "Tests colocalisés par module (Vitest), CI sur lint, typecheck, tests et build à chaque push",
-        "Exécution continue sur VPS sous pm2, redémarrage automatique, SSH durci (clés, UFW, fail2ban)",
-        "Coût d'exploitation de 5 à 8 € par mois, plafond de dépense posé sur l'API dès la mise en service",
-      ],
-    },
+    achievements: [
+      {
+        title: {
+          fr: "Notes partagées",
+          en: "Shared notes",
+        },
+        description: {
+          fr: "Depuis Telegram, Pepper permet de consulter et de modifier les notes Markdown d’Obsidian.",
+          en: "Pepper lets users read and edit their Obsidian Markdown notes from Telegram.",
+        },
+      },
+      {
+        title: {
+          fr: "Attribution de tâches",
+          en: "Task assignment",
+        },
+        description: {
+          fr: "Dans l’espace partagé, Pepper crée des tâches, les attribue et prévient la personne concernée.",
+          en: "The assistant can create a task in the shared space, assign it and notify the assignee.",
+        },
+      },
+    ],
     stack: [
       "TypeScript",
       "Node.js 24",
       "grammY",
       "OpenRouter",
-      "Vitest",
-      "Biome",
+      "Gemini Flash",
       "pm2",
-      "Scaleway",
     ],
   },
 ];

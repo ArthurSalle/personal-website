@@ -1,0 +1,105 @@
+---
+const icons = {
+  mobile:
+    "M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z M11 17h2",
+  dashboard: "M3 4h18v14H3z M12 18v4 M8 22h8",
+  backend: "M4 4h16v6H4z M4 14h16v6H4z",
+  scraper: "M9 5l-7 7 7 7 M15 5l7 7-7 7",
+  database:
+    "M4 6a8 3 0 1 0 16 0 8 3 0 1 0 -16 0Z M4 6v12c0 4 16 4 16 0V6 M4 12c0 4 16 4 16 0",
+  realtime: "M13 2 3 14h8l-1 8 11-13h-8z",
+  website:
+    "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M3 12h18 M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z",
+};
+
+type Props = {
+  title: string;
+  technology: string;
+  icon?: keyof typeof icons;
+  accent?: boolean;
+};
+
+const { title, technology, icon, accent } = Astro.props;
+---
+
+<div class:list={["node", { "node-accent": accent }]}>
+  {
+    icon && (
+      <span class="icon">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d={icons[icon]} />
+        </svg>
+      </span>
+    )
+  }
+  <div class="node-copy">
+    <div class="node-title text-heading">{title}</div>
+    <div class="node-tech text-muted">{technology}</div>
+  </div>
+</div>
+
+<style>
+  .node {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: clamp(0.25rem, 1vw, 0.45rem);
+    min-width: 0;
+    min-height: clamp(4.375rem, 15vw, 5.75rem);
+    padding: clamp(0.375rem, 1.25vw, 0.75rem) 0.1875rem;
+    border: 1px solid var(--theme-border-strong);
+    border-radius: clamp(0.4375rem, 1.5vw, 0.75rem);
+    background: var(--theme-page);
+    text-align: center;
+  }
+
+  .node-accent {
+    --backend-accent: color-mix(in srgb, #c46d0b 70%, var(--theme-accent-text));
+    border-color: var(--backend-accent);
+    background: color-mix(in srgb, var(--theme-accent) 11%, var(--theme-page));
+  }
+
+  .icon svg {
+    display: block;
+    width: clamp(0.875rem, 3vw, 1.25rem);
+    height: clamp(0.875rem, 3vw, 1.25rem);
+    color: var(--theme-muted);
+  }
+
+  .node-accent .icon svg {
+    color: var(--backend-accent);
+  }
+
+  .node-copy {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .node-title {
+    font-size: clamp(0.625rem, 2.75vw, 0.9375rem);
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  @media (max-width: 24rem) {
+    .node-title {
+      letter-spacing: -0.025em;
+    }
+  }
+
+  .node-tech {
+    margin-top: 0.1875rem;
+    font-size: clamp(0.625rem, 2.5vw, 0.8125rem);
+    line-height: 1.35;
+  }
+</style>

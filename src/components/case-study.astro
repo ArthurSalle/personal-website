@@ -4,9 +4,11 @@ import { Image } from "astro:assets";
 import type { CaseStudy } from "@/data/projects";
 import { getLocale, useTranslations } from "@/i18n/ui";
 import Badge from "./ui/badge.astro";
+import KeyFigures from "./ui/key-figures.astro";
 import LinkButton from "./ui/link-button.astro";
 import StoreLinks from "./ui/store-links.astro";
 import ThemeToggle from "./ui/theme-toggle.astro";
+import WetennixArchitecture from "./wetennix-architecture.astro";
 
 type Props = {
   project: CaseStudy;
@@ -90,65 +92,64 @@ function renderLinks(text: string): string {
     }
   </div>
 
-  {
-    project.metrics && (
-      <dl
-        aria-label={t("case.metrics")}
-        class="border-border bg-surface/30 grid grid-cols-3 gap-3 rounded-md border px-4 py-5"
-      >
-        {project.metrics.map((metric) => (
-          <div class="flex flex-col gap-1">
-            <dt class="text-body text-xs sm:text-sm">{metric.label[locale]}</dt>
-            <dd class="font-manrope text-heading order-first text-2xl font-semibold sm:text-3xl">
-              {metric.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    )
-  }
+  <div class="flex flex-col gap-5">
+    {
+      project.context && (
+        <section class="flex flex-col gap-2">
+          <h2 class="font-manrope text-heading text-lg font-semibold">
+            {t("case.context")}
+          </h2>
+          <p>{project.context[locale]}</p>
+        </section>
+      )
+    }
 
-  <section class="flex flex-col gap-2">
+    <section class="flex flex-col gap-2">
+      <h2 class="font-manrope text-heading text-lg font-semibold">
+        {t("case.role")}
+      </h2>
+      <p set:html={renderLinks(project.role[locale])} />
+    </section>
+
+    {
+      project.metrics && project.metrics.items.length > 0 && (
+        <KeyFigures
+          title={
+            project.metrics.title?.[locale] ??
+            t(
+              project.metrics.items.length === 1
+                ? "case.metric"
+                : "case.metrics",
+            )
+          }
+          metrics={project.metrics.items.map(({ value, label }) => ({
+            value: value[locale],
+            label: label[locale],
+          }))}
+        />
+      )
+    }
+  </div>
+
+  <section class="flex flex-col gap-3">
     <h2 class="font-manrope text-heading text-lg font-semibold">
-      {t("case.context")}
+      {t("case.achievements")}
     </h2>
-    <p set:html={renderLinks(project.context[locale])} />
-  </section>
-
-  <section class="flex flex-col gap-2">
-    <h2 class="font-manrope text-heading text-lg font-semibold">
-      {t("case.role")}
-    </h2>
-    <p set:html={renderLinks(project.role[locale])} />
-  </section>
-
-  {
-    project.decisions && (
-      <section class="flex flex-col gap-2">
-        <h2 class="font-manrope text-heading text-lg font-semibold">
-          {t("case.decisions")}
-        </h2>
-        <ul class="marker:text-muted flex list-disc flex-col gap-2 pl-5">
-          {project.decisions[locale].map((item) => (
-            <li set:html={renderLinks(item)} />
-          ))}
-        </ul>
-      </section>
-    )
-  }
-
-  <section class="flex flex-col gap-2">
-    <h2 class="font-manrope text-heading text-lg font-semibold">
-      {t("case.highlights")}
-    </h2>
-    <ul class="marker:text-muted flex list-disc flex-col gap-2 pl-5">
+    <div class="divide-border divide-y">
       {
-        project.highlights[locale].map((item) => (
-          <li set:html={renderLinks(item)} />
+        project.achievements.map((achievement) => (
+          <section class="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
+            <h3 class="font-manrope text-heading font-semibold">
+              {achievement.title[locale]}
+            </h3>
+            <p>{achievement.description[locale]}</p>
+          </section>
         ))
       }
-    </ul>
+    </div>
   </section>
+
+  {project.slug === "wetennix" && <WetennixArchitecture locale={locale} />}
 
   <section class="flex flex-col gap-3">
     <h2 class="font-manrope text-heading text-lg font-semibold">

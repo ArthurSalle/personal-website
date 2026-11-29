@@ -14,7 +14,7 @@ export const ui = {
     "header.available": "Available",
     "header.greeting": "Hello 👋",
     "header.bio1":
-      "I'm a full-stack TypeScript developer with four years of experience and a product-focused approach.",
+      "I'm a full-stack TypeScript developer with six years of experience and a product-focused approach.",
     "header.bio2":
       "I design and build web and mobile applications end to end, covering architecture, user interfaces, APIs, databases, third-party integrations, CI/CD and production deployment.",
     "header.bio3":
@@ -30,10 +30,10 @@ export const ui = {
     "how.title": "How I work",
     "xp.title": "Experiences",
     "case.context": "Context",
+    "case.role": "My role",
+    "case.metric": "Key figure",
     "case.metrics": "Key figures",
-    "case.role": "Scope",
-    "case.decisions": "Product decisions",
-    "case.highlights": "Highlights",
+    "case.achievements": "Key achievements",
     "case.stack": "Stack",
     "case.back": "Back",
     "case.visit": "Visit the project",
@@ -51,7 +51,7 @@ export const ui = {
     "header.available": "Disponible",
     "header.greeting": "Hello 👋",
     "header.bio1":
-      "Je suis développeur Fullstack TypeScript avec quatre ans d'expérience et une approche orientée produit.",
+      "Je suis développeur Fullstack TypeScript avec six ans d'expérience et une approche orientée produit.",
     "header.bio2":
       "Je conçois et développe des applications web et mobiles de bout en bout : architecture, interfaces, API, bases de données, intégrations de services tiers, CI/CD et mise en production.",
     "header.bio3":
@@ -67,10 +67,10 @@ export const ui = {
     "how.title": "Comment je travaille",
     "xp.title": "Expériences",
     "case.context": "Contexte",
+    "case.role": "Mon rôle",
+    "case.metric": "Chiffre clé",
     "case.metrics": "Chiffres clés",
-    "case.role": "Périmètre",
-    "case.decisions": "Décisions produit",
-    "case.highlights": "Points clés",
+    "case.achievements": "Principales réalisations",
     "case.stack": "Stack",
     "case.back": "Retour",
     "case.visit": "Voir le projet",

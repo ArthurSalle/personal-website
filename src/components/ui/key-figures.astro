@@ -1,0 +1,63 @@
+---
+type Props = {
+  title: string;
+  metrics: { value: string; label: string }[];
+};
+
+const { title, metrics } = Astro.props;
+---
+
+<section class="flex flex-col gap-6 py-3">
+  <h2 class="font-manrope text-heading text-lg font-semibold">{title}</h2>
+  <ul
+    role="list"
+    class="metrics"
+    style={`--columns: ${Math.min(metrics.length, 2)}; --wide-columns: ${Math.min(metrics.length, 3)}`}
+  >
+    {
+      metrics.map(({ value, label }) => (
+        <li class="metric">
+          <p class="value font-manrope">{value}</p>
+          <p class="label text-muted">{label}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: 1.75rem clamp(1rem, 3.5vw, 2rem);
+  }
+
+  @media (min-width: 40rem) {
+    .metrics {
+      grid-template-columns: repeat(var(--wide-columns), minmax(0, 1fr));
+      row-gap: 2.25rem;
+    }
+  }
+
+  .metric {
+    display: grid;
+    align-content: start;
+    gap: 0.625rem;
+    container-type: inline-size;
+  }
+
+  .value {
+    color: #2d4dff;
+    font-size: clamp(1.75rem, 25cqi, 3.25rem);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.055em;
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .label {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+</style>

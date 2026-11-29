@@ -1,0 +1,140 @@
+---
+import type { ComponentProps } from "astro/types";
+import ArchitectureNode from "./architecture-node.astro";
+
+type Node = Omit<ComponentProps<typeof ArchitectureNode>, "accent">;
+
+type Props = {
+  title: string;
+  caption: string;
+  connections: string;
+  clients: [Node, ...Node[]];
+  backend: Node;
+  services: [Node, ...Node[]];
+  standalone?: Node;
+};
+
+const { title, caption, connections, clients, backend, services, standalone } =
+  Astro.props;
+const applications = standalone ? [...clients, standalone] : clients;
+
+function branchPaths(count: number, columns = count) {
+  return Array.from({ length: count }, (_, index) => {
+    const position = ((index + 0.5) / columns) * 360;
+    const direction = Math.sign(position - 180);
+    const bend = Math.min(6, Math.abs(position - 180) / 2) * direction;
+
+    return direction === 0
+      ? "M 180 0 V 60"
+      : `M ${position} 0 V 24 Q ${position} 30 ${position - bend} 30 H ${180 + bend} Q 180 30 180 36 V 60`;
+  });
+}
+---
+
+<section class="architecture">
+  <h2 class="font-manrope text-heading text-lg font-semibold">{title}</h2>
+  <figure>
+    <div class="diagram">
+      <div class="row" style={`--columns: ${applications.length}`}>
+        {applications.map((node) => <ArchitectureNode {...node} />)}
+      </div>
+
+      <div class="connector">
+        <svg viewBox="0 0 360 60" preserveAspectRatio="none" aria-hidden="true">
+          {
+            branchPaths(clients.length, applications.length).map((d) => (
+              <path d={d} />
+            ))
+          }
+        </svg>
+      </div>
+
+      <div class="backend">
+        <ArchitectureNode {...backend} accent />
+      </div>
+
+      <div class="connector">
+        <svg viewBox="0 0 360 60" preserveAspectRatio="none" aria-hidden="true">
+          <g transform="translate(0 60) scale(1 -1)">
+            {branchPaths(services.length).map((d) => <path d={d} />)}
+          </g>
+        </svg>
+      </div>
+
+      <div class="row" style={`--columns: ${services.length}`}>
+        {services.map((node) => <ArchitectureNode {...node} />)}
+      </div>
+    </div>
+    <figcaption class="caption text-muted">
+      {caption}
+      <span class="sr-only">{connections}</span>
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+  .architecture {
+    display: grid;
+    gap: 0.875rem;
+    padding: clamp(0.625rem, 2vw, 1rem);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--theme-surface) 22%, var(--theme-page));
+  }
+
+  .diagram {
+    --node-gap: clamp(0.375rem, 1.5vw, 0.875rem);
+    --diagram-dot: color-mix(in srgb, var(--theme-heading) 13%, transparent);
+    --diagram-line: color-mix(
+      in srgb,
+      var(--theme-heading) 46%,
+      var(--theme-page)
+    );
+    padding: clamp(0.5rem, 3vw, 1.125rem) clamp(0.1875rem, 1vw, 1rem);
+    background-image: radial-gradient(
+      circle,
+      var(--diagram-dot) 0.8px,
+      transparent 0.95px
+    );
+    background-size: clamp(0.75rem, 2.5vw, 1.125rem)
+      clamp(0.75rem, 2.5vw, 1.125rem);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: var(--node-gap);
+  }
+
+  .backend {
+    width: min(53%, 14rem);
+    margin-inline: auto;
+  }
+
+  .connector {
+    position: relative;
+    height: clamp(2.75rem, 10vw, 5rem);
+  }
+
+  .connector svg {
+    /* The extra half-gap on each side keeps the paths centered on grid cells. */
+    display: block;
+    position: absolute;
+    inset-inline-start: calc(var(--node-gap) / -2);
+    width: calc(100% + var(--node-gap));
+    height: 100%;
+    overflow: visible;
+  }
+
+  .connector path {
+    fill: none;
+    stroke: var(--diagram-line);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .caption {
+    margin-top: 0.875rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+</style>
