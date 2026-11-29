@@ -14,17 +14,18 @@ export const ui = {
     "header.available": "Available",
     "header.greeting": "Hello 👋",
     "header.bio1":
-      "I'm a freelance Product Engineer and I enjoy turning ideas into real products. Web apps, mobile apps, marketplaces or AI features, I can get involved from the earliest conversations and take a project all the way to production.",
+      "I'm a full-stack TypeScript developer with four years of experience and a product-focused approach.",
     "header.bio2":
-      "I mostly work across the TypeScript stack with React, Expo, tRPC and PostgreSQL. I enjoy understanding the business behind a project, making the right product and technical decisions, and then getting hands-on with the code to bring it to life.",
+      "I design and build web and mobile applications end to end, covering architecture, user interfaces, APIs, databases, third-party integrations, CI/CD and production deployment.",
     "header.bio3":
-      "Every day, Claude Code, Codex and other AI tools help me move faster, test more ideas and keep learning.",
+      "I've also built AI-powered features using LLMs, embeddings, vector search and context-aware generation.",
     "header.bio4":
-      "I can work independently or join an existing team. I'm based in Angers and can also work in Nantes, Paris or remotely.",
-    "header.bio5": "Got something in mind? Let's talk 🙂",
+      "My freelance work has given me experience across the full development lifecycle, from defining features to deploying and maintaining applications. I can work independently or as part of a product team.",
+    "header.bio5":
+      "I'm based in Angers and open to permanent roles and freelance projects.",
     "theme.toLight": "Switch to light theme",
     "theme.toDark": "Switch to dark theme",
-    "stack.title": "Stack",
+    "stack.title": "Stack & Skills",
     "projects.title": "Projects",
     "how.title": "How I work",
     "xp.title": "Experiences",
@@ -50,17 +51,18 @@ export const ui = {
     "header.available": "Disponible",
     "header.greeting": "Hello 👋",
     "header.bio1":
-      "Je suis Product Engineer freelance et j'aime transformer des idées en produits concrets. Applications web, apps mobiles, marketplaces ou fonctionnalités IA, je peux intervenir dès les premières discussions et accompagner le projet jusqu'à sa mise en production.",
+      "Je suis développeur Fullstack TypeScript avec quatre ans d'expérience et une approche orientée produit.",
     "header.bio2":
-      "Je travaille surtout en fullstack TypeScript avec React, Expo, tRPC et PostgreSQL. J'aime comprendre le métier derrière un projet, réfléchir aux bons choix produit et techniques, puis mettre les mains dans le code pour donner vie à tout ça.",
+      "Je conçois et développe des applications web et mobiles de bout en bout : architecture, interfaces, API, bases de données, intégrations de services tiers, CI/CD et mise en production.",
     "header.bio3":
-      "Au quotidien, Claude Code, Codex et d'autres outils d'IA m'aident à avancer plus vite, à tester davantage d'idées et à apprendre continuellement.",
+      "J'ai également développé des fonctionnalités basées sur l'intelligence artificielle, notamment autour des LLM, des embeddings, de la recherche vectorielle et de la génération contextualisée.",
     "header.bio4":
-      "Je peux travailler seul ou rejoindre une équipe existante. Je suis basé à Angers, avec la possibilité de travailler à Nantes, Paris ou à distance.",
-    "header.bio5": "Vous avez quelque chose en tête ? Discutons-en 🙂",
+      "Mes expériences en freelance m'ont amené à intervenir sur l'ensemble du cycle de développement, du cadrage des fonctionnalités jusqu'au déploiement et à la maintenance des applications. Cette polyvalence me permet de travailler aussi bien en autonomie qu'au sein d'une équipe produit.",
+    "header.bio5":
+      "Basé à Angers, je suis ouvert aux opportunités en CDI et aux collaborations freelance.",
     "theme.toLight": "Activer le thème clair",
     "theme.toDark": "Activer le thème sombre",
-    "stack.title": "Stack",
+    "stack.title": "Stack & compétences",
     "projects.title": "Projets",
     "how.title": "Comment je travaille",
     "xp.title": "Expériences",

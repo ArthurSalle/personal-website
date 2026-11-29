@@ -1,5 +1,9 @@
 ---
+import { getLocale, useTranslations } from "@/i18n/ui";
 import Badge from "./ui/badge.astro";
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 
 const labels = [
   "TypeScript",
@@ -9,6 +13,7 @@ const labels = [
   "Expo",
   "tRPC",
   "PostgreSQL",
+  "Drizzle",
   "Redis",
   "WebSocket",
   "Convex",
@@ -22,11 +27,14 @@ const labels = [
   "AI Memory",
   "Tool Calling",
   "AI Workflows",
+  "Structured Outputs",
 ];
 ---
 
 <div class="flex w-full max-w-xl flex-col gap-4">
-  <h2 class="font-manrope text-heading text-lg font-semibold">Stack</h2>
+  <h2 class="font-manrope text-heading text-lg font-semibold">
+    {t("stack.title")}
+  </h2>
 
   <div class="flex flex-wrap items-center gap-2 font-mono">
     {labels.map((label) => <Badge>{label}</Badge>)}
