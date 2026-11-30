@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import type { CaseStudy } from "@/data/projects";
 import { getLocale, useTranslations } from "@/i18n/ui";
 import DropshotPipeline from "./dropshot-pipeline.astro";
+import TeamzArchitecture from "./teamz-architecture.astro";
 import Badge from "./ui/badge.astro";
 import KeyFigures from "./ui/key-figures.astro";
 import LinkButton from "./ui/link-button.astro";
@@ -168,6 +169,7 @@ function renderLinks(text: string): string {
   </section>
 
   {project.slug === "wetennix" && <WetennixArchitecture locale={locale} />}
+  {project.slug === "teamz-tennis" && <TeamzArchitecture locale={locale} />}
 
   {
     stacks.map(({ title, items, projectAccent }) => (

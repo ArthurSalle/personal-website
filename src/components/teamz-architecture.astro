@@ -1,0 +1,60 @@
+---
+import type { Locale } from "@/i18n/ui";
+import ArchitectureDiagram from "./ui/architecture-diagram.astro";
+
+type Props = { locale: Locale };
+
+const { locale } = Astro.props;
+const copy = {
+  fr: {
+    title: "Architecture technique",
+    caption:
+      "Une architecture fullstack TypeScript avec des contrats d'API partagés et des services spécialisés pour la messagerie, l'authentification et la facturation.",
+    connections:
+      "L’application web est reliée à l’API et directement à Stream Chat. L’API est reliée à Clerk, Stream Chat, PostgreSQL et Stripe.",
+    web: "Application web",
+  },
+  en: {
+    title: "Technical architecture",
+    caption:
+      "A full-stack TypeScript architecture with shared API contracts and dedicated services for messaging, authentication and billing.",
+    connections:
+      "The web app connects to the API and directly to Stream Chat. The API connects to Clerk, Stream Chat, PostgreSQL and Stripe.",
+    web: "Web app",
+  },
+}[locale];
+---
+
+<ArchitectureDiagram
+  layout="shared-messaging"
+  title={copy.title}
+  caption={copy.caption}
+  connections={copy.connections}
+  accent="#EA580C"
+  web={{
+    title: copy.web,
+    technology: "React",
+    icon: "dashboard",
+  }}
+  backend={{
+    title: "API",
+    technology: "Bun · Hono · tRPC",
+    icon: "backend",
+  }}
+  database={{
+    title: "Database",
+    technology: "PostgreSQL · Neon",
+    icon: "database",
+  }}
+  authentication={{
+    title: "Authentication",
+    technology: "Clerk",
+    icon: "shield",
+  }}
+  messaging={{
+    title: "Messaging",
+    technology: "Stream Chat",
+    icon: "message",
+  }}
+  billing={{ title: "Payments", technology: "Stripe", icon: "payment" }}
+/>

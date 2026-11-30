@@ -5,19 +5,39 @@ import DiagramFrame from "./diagram-frame.astro";
 
 type Node = Omit<ComponentProps<typeof ArchitectureNode>, "accent">;
 
-type Props = {
+type DiagramCopy = {
   title: string;
   caption: string;
   connections: string;
+};
+
+type BranchLayout = {
+  layout?: "branches";
   clients: [Node, ...Node[]];
   backend: Node;
   services: [Node, ...Node[]];
   standalone?: Node;
 };
 
-const { title, caption, connections, clients, backend, services, standalone } =
-  Astro.props;
-const applications = standalone ? [...clients, standalone] : clients;
+type ServiceLayout = {
+  layout: "shared-messaging";
+  accent: string;
+  web: Node;
+  backend: Node;
+  database: Node;
+  authentication: Node;
+  messaging: Node;
+  billing: Node;
+};
+
+type Props = DiagramCopy & (BranchLayout | ServiceLayout);
+
+const diagram: Props = Astro.props;
+const { title, caption, connections } = diagram;
+const branches = diagram.layout === "shared-messaging" ? null : diagram;
+const applications = branches?.standalone
+  ? [...branches.clients, branches.standalone]
+  : branches?.clients;
 
 function branchPaths(count: number, columns = count) {
   return Array.from({ length: count }, (_, index) => {
@@ -33,37 +53,96 @@ function branchPaths(count: number, columns = count) {
 ---
 
 <DiagramFrame title={title} caption={caption} description={connections}>
-  <div class="diagram">
-    <div class="row" style={`--columns: ${applications.length}`}>
-      {applications.map((node) => <ArchitectureNode {...node} />)}
-    </div>
+  {
+    diagram.layout === "shared-messaging" && (
+      <div
+        class="service-map"
+        style={`--theme-accent: ${diagram.accent}; --diagram-accent: ${diagram.accent}`}
+      >
+        <svg
+          class="service-connections"
+          viewBox="0 0 400 300"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M200 75 V112.5" />
+          <path d="M260 37.5 H330 Q340 37.5 340 47.5 V112.5" />
+          <path d="M120 150 H140" />
+          <path d="M260 150 H280" />
+          <path d="M176 187.5 V198 Q176 206.25 168 206.25 H68 Q60 206.25 60 214 V225" />
+          <path d="M224 187.5 V198 Q224 206.25 232 206.25 H332 Q340 206.25 340 214 V225" />
+        </svg>
 
-    <div class="connector">
-      <svg viewBox="0 0 360 60" preserveAspectRatio="none" aria-hidden="true">
-        {
-          branchPaths(clients.length, applications.length).map((d) => (
-            <path d={d} />
-          ))
-        }
-      </svg>
-    </div>
+        <div class="service-node web">
+          <ArchitectureNode {...diagram.web} />
+        </div>
+        <div class="service-node authentication">
+          <ArchitectureNode {...diagram.authentication} />
+        </div>
+        <div class="service-node backend-service">
+          <ArchitectureNode {...diagram.backend} accent />
+        </div>
+        <div class="service-node messaging">
+          <ArchitectureNode {...diagram.messaging} />
+        </div>
+        <div class="service-node database">
+          <ArchitectureNode {...diagram.database} />
+        </div>
+        <div class="service-node billing">
+          <ArchitectureNode {...diagram.billing} />
+        </div>
+      </div>
+    )
+  }
+  {
+    branches && applications && (
+      <div class="diagram">
+        <div class="row" style={`--columns: ${applications.length}`}>
+          {applications.map((node) => (
+            <ArchitectureNode {...node} />
+          ))}
+        </div>
 
-    <div class="backend">
-      <ArchitectureNode {...backend} accent />
-    </div>
+        <div class="connector">
+          <svg
+            viewBox="0 0 360 60"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {branchPaths(branches.clients.length, applications.length).map(
+              (d) => (
+                <path d={d} />
+              ),
+            )}
+          </svg>
+        </div>
 
-    <div class="connector">
-      <svg viewBox="0 0 360 60" preserveAspectRatio="none" aria-hidden="true">
-        <g transform="translate(0 60) scale(1 -1)">
-          {branchPaths(services.length).map((d) => <path d={d} />)}
-        </g>
-      </svg>
-    </div>
+        <div class="backend">
+          <ArchitectureNode {...branches.backend} accent />
+        </div>
 
-    <div class="row" style={`--columns: ${services.length}`}>
-      {services.map((node) => <ArchitectureNode {...node} />)}
-    </div>
-  </div>
+        <div class="connector">
+          <svg
+            viewBox="0 0 360 60"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <g transform="translate(0 60) scale(1 -1)">
+              {branchPaths(branches.services.length).map((d) => (
+                <path d={d} />
+              ))}
+            </g>
+          </svg>
+        </div>
+
+        <div class="row" style={`--columns: ${branches.services.length}`}>
+          {branches.services.map((node) => (
+            <ArchitectureNode {...node} />
+          ))}
+        </div>
+      </div>
+    )
+  }
 </DiagramFrame>
 
 <style>
@@ -97,10 +176,66 @@ function branchPaths(count: number, columns = count) {
     overflow: visible;
   }
 
-  .connector path {
+  .connector path,
+  .service-connections path {
     fill: none;
     stroke: var(--diagram-line);
     stroke-width: 1.5;
     vector-effect: non-scaling-stroke;
+  }
+
+  .service-map {
+    --diagram-node-min-height: 0;
+    --diagram-node-gap: 0.1875rem;
+    --diagram-node-padding: 0.25rem 0.1875rem;
+    --diagram-icon-size: 0.875rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: 30% 5% 30% 5% 30%;
+    grid-template-rows: 25% 12.5% 25% 12.5% 25%;
+    height: clamp(16.5rem, 50vw, 17.5rem);
+  }
+
+  .service-connections {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .service-connections path {
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .service-node {
+    position: relative;
+    display: grid;
+    min-width: 0;
+  }
+
+  .web {
+    grid-area: 1 / 3;
+  }
+
+  .messaging {
+    grid-area: 3 / 5;
+  }
+
+  .backend-service {
+    grid-area: 3 / 3;
+  }
+
+  .database {
+    grid-area: 5 / 1;
+  }
+
+  .authentication {
+    grid-area: 3 / 1;
+  }
+
+  .billing {
+    grid-area: 5 / 5;
   }
 </style>

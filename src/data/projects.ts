@@ -273,48 +273,100 @@ export const caseStudies: CaseStudy[] = [
     image: TeamzPreview,
     accent: "#FE5000",
     tagline: {
-      en: "The marketplace connecting the tennis world",
-      fr: "La marketplace qui connecte le monde du tennis",
+      fr: "Plateforme de recrutement dédiée au tennis et au padel.",
+      en: "A recruitment platform for tennis and padel.",
     },
     context: {
-      fr: "Teamz aide les clubs et autres structures de tennis et de padel à recruter des joueurs et des coachs.",
-      en: "Teamz helps tennis and padel clubs and other organizations recruit players and coaches.",
+      fr: "Plateforme de mise en relation entre clubs, joueurs et coachs, facilitant le recrutement et la recherche d'opportunités dans le tennis et le padel.",
+      en: "Teamz connects clubs, players and coaches, helping clubs recruit and players and coaches find opportunities in tennis and padel.",
     },
     role: {
-      fr: "J’ai travaillé en fullstack de la V1 à la V2 et mené la migration de l’API vers tRPC.",
-      en: "I worked across the stack from V1 to V2 and led the API migration to tRPC.",
+      fr: "Développement fullstack de la plateforme depuis sa V1, puis évolution vers une V2 intégrant de nouveaux parcours de recrutement, un modèle freemium et une modernisation de l'architecture technique. La V2 est en production depuis le 11 novembre 2026.",
+      en: "I worked across the stack from the first version and helped develop V2, which introduced new recruitment flows, a freemium model and an updated architecture. V2 has been live since November 11, 2026.",
     },
     achievements: [
       {
         title: {
-          fr: "Recrutement et modération",
-          en: "Recruitment and moderation",
+          fr: "Évolution du produit",
+          en: "Product expansion",
         },
         description: {
-          fr: "J’ai créé les profils des coachs et l’interface qui permet à Teamz de suivre les recrutements et de traiter les signalements.",
-          en: "I built coach profiles and the dashboard Teamz uses to track recruitment and review reports.",
+          fr: "Extension de la plateforme au padel, adaptation du modèle de données et refonte des parcours utilisateurs.",
+          en: "Expanded the platform to support padel, adapted the data model and redesigned user flows.",
         },
       },
       {
         title: {
-          fr: "Offres freemium et messagerie",
-          en: "Freemium plans and messaging",
+          fr: "Recrutement et matching",
+          en: "Recruitment and matching",
         },
         description: {
-          fr: "J’ai intégré les abonnements Stripe et la messagerie temps réel avec Stream Chat.",
-          en: "I integrated Stripe subscriptions and real-time messaging with Stream Chat.",
+          fr: "Développement des profils coachs, des annonces, du suivi des candidatures et d'un système de recommandations basé sur des critères métier.",
+          en: "Built coach profiles, job listings, application tracking and a recommendation system based on recruitment criteria.",
+        },
+      },
+      {
+        title: {
+          fr: "Modernisation de l'architecture",
+          en: "Architecture modernization",
+        },
+        description: {
+          fr: "Migration de JStack vers tRPC, simplification de la couche API et partage des contrats typés entre le frontend et le backend.",
+          en: "Migrated from JStack to tRPC, simplified the API layer and shared typed contracts between the frontend and backend.",
+        },
+      },
+      {
+        title: {
+          fr: "Monétisation et permissions",
+          en: "Monetization and access control",
+        },
+        description: {
+          fr: "Intégration de Stripe, mise en place du modèle freemium et synchronisation des droits d'accès aux fonctionnalités premium.",
+          en: "Integrated Stripe, introduced the freemium model and kept access to premium features in sync with subscriptions.",
+        },
+      },
+      {
+        title: {
+          fr: "Administration et modération",
+          en: "Administration and moderation",
+        },
+        description: {
+          fr: "Développement d'outils de gestion des profils, des annonces, des signalements et de suivi de l'activité.",
+          en: "Built admin tools to manage profiles and listings, review reports and track activity.",
+        },
+      },
+      {
+        title: {
+          fr: "Tests et livraison continue",
+          en: "Testing and continuous delivery",
+        },
+        description: {
+          fr: "Mise en place de tests d'intégration et end-to-end avec Vitest et Playwright, automatisation des contrôles et des déploiements via GitHub Actions.",
+          en: "Set up integration and end-to-end tests with Vitest and Playwright, and automated checks and deployments through GitHub Actions.",
         },
       },
     ],
     stack: [
       "TypeScript",
+      "Bun",
       "React",
-      "tRPC",
+      "Vite",
+      "TanStack Query",
       "Hono",
+      "tRPC",
+      "PostgreSQL",
       "Drizzle",
       "Neon",
+      "Clerk",
       "Stripe",
       "Stream Chat",
+      "Cloudflare Pages",
+      "Fly.io",
+      "Vitest",
+      "Playwright",
+      "GitHub Actions",
+      "Sentry",
+      "PostHog",
     ],
   },
   {
