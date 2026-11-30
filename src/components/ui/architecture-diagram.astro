@@ -1,6 +1,7 @@
 ---
 import type { ComponentProps } from "astro/types";
 import ArchitectureNode from "./architecture-node.astro";
+import DiagramFrame from "./diagram-frame.astro";
 
 type Node = Omit<ComponentProps<typeof ArchitectureNode>, "accent">;
 
@@ -31,72 +32,43 @@ function branchPaths(count: number, columns = count) {
 }
 ---
 
-<section class="architecture">
-  <h2 class="font-manrope text-heading text-lg font-semibold">{title}</h2>
-  <figure>
-    <div class="diagram">
-      <div class="row" style={`--columns: ${applications.length}`}>
-        {applications.map((node) => <ArchitectureNode {...node} />)}
-      </div>
-
-      <div class="connector">
-        <svg viewBox="0 0 360 60" preserveAspectRatio="none" aria-hidden="true">
-          {
-            branchPaths(clients.length, applications.length).map((d) => (
-              <path d={d} />
-            ))
-          }
-        </svg>
-      </div>
-
-      <div class="backend">
-        <ArchitectureNode {...backend} accent />
-      </div>
-
-      <div class="connector">
-        <svg viewBox="0 0 360 60" preserveAspectRatio="none" aria-hidden="true">
-          <g transform="translate(0 60) scale(1 -1)">
-            {branchPaths(services.length).map((d) => <path d={d} />)}
-          </g>
-        </svg>
-      </div>
-
-      <div class="row" style={`--columns: ${services.length}`}>
-        {services.map((node) => <ArchitectureNode {...node} />)}
-      </div>
+<DiagramFrame title={title} caption={caption} description={connections}>
+  <div class="diagram">
+    <div class="row" style={`--columns: ${applications.length}`}>
+      {applications.map((node) => <ArchitectureNode {...node} />)}
     </div>
-    <figcaption class="caption text-muted">
-      {caption}
-      <span class="sr-only">{connections}</span>
-    </figcaption>
-  </figure>
-</section>
+
+    <div class="connector">
+      <svg viewBox="0 0 360 60" preserveAspectRatio="none" aria-hidden="true">
+        {
+          branchPaths(clients.length, applications.length).map((d) => (
+            <path d={d} />
+          ))
+        }
+      </svg>
+    </div>
+
+    <div class="backend">
+      <ArchitectureNode {...backend} accent />
+    </div>
+
+    <div class="connector">
+      <svg viewBox="0 0 360 60" preserveAspectRatio="none" aria-hidden="true">
+        <g transform="translate(0 60) scale(1 -1)">
+          {branchPaths(services.length).map((d) => <path d={d} />)}
+        </g>
+      </svg>
+    </div>
+
+    <div class="row" style={`--columns: ${services.length}`}>
+      {services.map((node) => <ArchitectureNode {...node} />)}
+    </div>
+  </div>
+</DiagramFrame>
 
 <style>
-  .architecture {
-    display: grid;
-    gap: 0.875rem;
-    padding: clamp(0.625rem, 2vw, 1rem);
-    border-radius: 0.75rem;
-    background: color-mix(in srgb, var(--theme-surface) 22%, var(--theme-page));
-  }
-
   .diagram {
     --node-gap: clamp(0.375rem, 1.5vw, 0.875rem);
-    --diagram-dot: color-mix(in srgb, var(--theme-heading) 13%, transparent);
-    --diagram-line: color-mix(
-      in srgb,
-      var(--theme-heading) 46%,
-      var(--theme-page)
-    );
-    padding: clamp(0.5rem, 3vw, 1.125rem) clamp(0.1875rem, 1vw, 1rem);
-    background-image: radial-gradient(
-      circle,
-      var(--diagram-dot) 0.8px,
-      transparent 0.95px
-    );
-    background-size: clamp(0.75rem, 2.5vw, 1.125rem)
-      clamp(0.75rem, 2.5vw, 1.125rem);
   }
 
   .row {
@@ -130,11 +102,5 @@ function branchPaths(count: number, columns = count) {
     stroke: var(--diagram-line);
     stroke-width: 1.5;
     vector-effect: non-scaling-stroke;
-  }
-
-  .caption {
-    margin-top: 0.875rem;
-    font-size: 0.75rem;
-    line-height: 1.45;
   }
 </style>

@@ -35,6 +35,7 @@ export type CaseStudy = {
     items: { value: LocalizedText; label: LocalizedText }[];
   };
   achievements: { title: LocalizedText; description: LocalizedText }[];
+  aiStack?: string[];
   stack: string[];
 };
 
@@ -175,46 +176,94 @@ export const caseStudies: CaseStudy[] = [
     image: DropshotPreview,
     accent: "#a3e635",
     tagline: {
-      en: "AI video coaching for tennis players",
-      fr: "Coaching vidéo tennis par IA",
+      fr: "Coaching tennis personnalisé à partir d'analyses vidéo.",
+      en: "Personalized tennis coaching based on video analysis.",
     },
     context: {
-      fr: "Les joueurs filment un coup de tennis pour obtenir des conseils adaptés à leur jeu.",
-      en: "Players film a tennis stroke to get feedback tailored to their game.",
+      fr: "Application de coaching permettant aux joueurs de tennis d'analyser leurs gestes techniques, de recevoir des conseils personnalisés et de suivre leur progression.",
+      en: "A coaching app that helps tennis players analyze their strokes, get personalized feedback and track their progress.",
     },
     role: {
-      fr: "J’ai développé l’application mobile, l’interface d’administration et la génération des conseils. [IA LAB](https://ia-lab.fr/) a réalisé l’analyse vidéo.",
-      en: "I built the mobile app, admin dashboard and feedback generation. [IA LAB](https://ia-lab.fr/) built the video analysis.",
+      fr: "Conception et développement de l'application mobile et du back-office, intégration du moteur d'analyse vidéo et orchestration du pipeline IA, de la réception du diagnostic à la restitution du coaching personnalisé.",
+      en: "I designed and built the mobile app and admin dashboard, integrated the video analysis engine and orchestrated the AI pipeline from receiving the assessment to delivering personalized coaching.",
     },
     achievements: [
       {
         title: {
-          fr: "Retour personnalisé",
-          en: "Personalized feedback",
+          fr: "Analyse vidéo asynchrone",
+          en: "Asynchronous video analysis",
         },
         description: {
-          fr: "Claude rédige le retour dans la langue du joueur en tenant compte de ses trois dernières séances.",
-          en: "Claude writes feedback in the player’s language using their last three sessions as context.",
+          fr: "Intégration d'un moteur externe d'analyse biomécanique, orchestration des traitements et récupération des diagnostics via webhooks sécurisés.",
+          en: "Integrated a third-party biomechanics engine, coordinated processing and received assessments through secure webhooks.",
         },
       },
       {
         title: {
-          fr: "Leçons recommandées",
-          en: "Lesson recommendations",
+          fr: "Génération structurée du coaching",
+          en: "Structured coaching generation",
         },
         description: {
-          fr: "J’ai intégré une recherche vectorielle pour recommander des leçons adaptées aux points relevés dans la vidéo.",
-          en: "I integrated vector search to recommend lessons based on what the video analysis found.",
+          fr: "Transformation des diagnostics techniques en conseils personnalisés avec Claude, en conservant les données biomécaniques d'origine.",
+          en: "Used Claude to turn technical assessments into personalized advice while preserving the original biomechanical data.",
+        },
+      },
+      {
+        title: { fr: "Recherche vectorielle", en: "Vector search" },
+        description: {
+          fr: "Indexation du catalogue pédagogique avec des embeddings OpenAI et recherche sémantique dans Convex pour recommander les leçons pertinentes.",
+          en: "Indexed the lesson catalog with OpenAI embeddings and used semantic search in Convex to recommend relevant lessons.",
+        },
+      },
+      {
+        title: {
+          fr: "Personnalisation et historique",
+          en: "Personalization and player history",
+        },
+        description: {
+          fr: "Exploitation du profil et des analyses précédentes du joueur pour contextualiser les conseils et accompagner sa progression.",
+          en: "Used each player's profile and previous assessments to tailor advice and support their progress.",
+        },
+      },
+      {
+        title: { fr: "Restitution visuelle", en: "Visual feedback" },
+        description: {
+          fr: "Extraction automatique des images du geste avec FFmpeg pour illustrer les recommandations techniques.",
+          en: "Automatically extracted frames of the stroke with FFmpeg to illustrate technical recommendations.",
+        },
+      },
+      {
+        title: { fr: "Back-office éditorial", en: "Editorial dashboard" },
+        description: {
+          fr: "Gestion du catalogue pédagogique, rédaction et traduction assistées par IA, suivi des analyses et de l'indexation vectorielle.",
+          en: "Built tools to manage the lesson catalog, draft and translate content with AI, and monitor video analyses and vector indexing.",
         },
       },
     ],
+    aiStack: [
+      "Anthropic",
+      "OpenAI",
+      "Embeddings",
+      "Vector Search",
+      "Tool Calling",
+      "Structured Outputs",
+      "Context Management",
+    ],
     stack: [
       "TypeScript",
-      "Expo",
       "React",
+      "React Native",
+      "Expo",
       "Convex",
-      "Claude API",
+      "Hono",
+      "FFmpeg",
+      "Zod",
+      "Cloudflare R2",
+      "Cloudflare Stream",
+      "Clerk",
       "RevenueCat",
+      "Railway",
+      "Sentry",
     ],
   },
   {

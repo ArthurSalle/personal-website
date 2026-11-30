@@ -1,0 +1,53 @@
+---
+type Props = {
+  title: string;
+  caption: string;
+  description?: string;
+};
+
+const { title, caption, description } = Astro.props;
+---
+
+<section class="architecture">
+  <h2 class="font-manrope text-heading text-lg font-semibold">{title}</h2>
+  <figure>
+    <div class="diagram"><slot /></div>
+    <figcaption class="caption text-muted">
+      {caption}
+      {description && <span class="sr-only">{description}</span>}
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+  .architecture {
+    display: grid;
+    gap: 0.875rem;
+    padding: clamp(0.625rem, 2vw, 1rem);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--theme-surface) 22%, var(--theme-page));
+  }
+
+  .diagram {
+    --diagram-dot: color-mix(in srgb, var(--theme-heading) 13%, transparent);
+    --diagram-line: color-mix(
+      in srgb,
+      var(--theme-heading) 46%,
+      var(--theme-page)
+    );
+    padding: clamp(0.5rem, 3vw, 1.125rem) clamp(0.1875rem, 1vw, 1rem);
+    background-image: radial-gradient(
+      circle,
+      var(--diagram-dot) 0.8px,
+      transparent 0.95px
+    );
+    background-size: clamp(0.75rem, 2.5vw, 1.125rem)
+      clamp(0.75rem, 2.5vw, 1.125rem);
+  }
+
+  .caption {
+    margin-top: 0.875rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+</style>

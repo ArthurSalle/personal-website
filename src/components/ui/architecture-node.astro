@@ -10,6 +10,11 @@ const icons = {
   realtime: "M13 2 3 14h8l-1 8 11-13h-8z",
   website:
     "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M3 12h18 M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z",
+  video: "M3 5h13v14H3z M16 10l5-3v10l-5-3",
+  image: "M3 3h18v18H3z M3 16l5-5 4 4 3-3 6 6 M16 8h.01",
+  spark: "M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z",
+  search: "M15 10a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z M14 14l6 6",
+  catalog: "M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3z M12 7v14",
 };
 
 type Props = {
@@ -17,12 +22,13 @@ type Props = {
   technology: string;
   icon?: keyof typeof icons;
   accent?: boolean;
+  compact?: boolean;
 };
 
-const { title, technology, icon, accent } = Astro.props;
+const { title, technology, icon, accent, compact } = Astro.props;
 ---
 
-<div class:list={["node", { "node-accent": accent }]}>
+<div class:list={["node", { "node-accent": accent, "node-compact": compact }]}>
   {
     icon && (
       <span class="icon">
@@ -64,8 +70,11 @@ const { title, technology, icon, accent } = Astro.props;
   }
 
   .node-accent {
-    --backend-accent: color-mix(in srgb, #c46d0b 70%, var(--theme-accent-text));
-    border-color: var(--backend-accent);
+    --node-accent: var(
+      --diagram-accent,
+      color-mix(in srgb, #c46d0b 70%, var(--theme-accent-text))
+    );
+    border-color: var(--node-accent);
     background: color-mix(in srgb, var(--theme-accent) 11%, var(--theme-page));
   }
 
@@ -77,7 +86,7 @@ const { title, technology, icon, accent } = Astro.props;
   }
 
   .node-accent .icon svg {
-    color: var(--backend-accent);
+    color: var(--node-accent);
   }
 
   .node-copy {
@@ -101,5 +110,24 @@ const { title, technology, icon, accent } = Astro.props;
     margin-top: 0.1875rem;
     font-size: clamp(0.625rem, 2.5vw, 0.8125rem);
     line-height: 1.35;
+  }
+
+  .node-compact {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 0.625rem;
+    height: 100%;
+    min-height: 3.25rem;
+    padding: 0.5rem 0.625rem;
+    text-align: start;
+  }
+
+  .node-compact .node-title {
+    font-size: 0.8125rem;
+  }
+
+  .node-compact .node-tech {
+    font-size: 0.75rem;
   }
 </style>

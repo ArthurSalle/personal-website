@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 
 import type { CaseStudy } from "@/data/projects";
 import { getLocale, useTranslations } from "@/i18n/ui";
+import DropshotPipeline from "./dropshot-pipeline.astro";
 import Badge from "./ui/badge.astro";
 import KeyFigures from "./ui/key-figures.astro";
 import LinkButton from "./ui/link-button.astro";
@@ -20,6 +21,12 @@ const t = useTranslations(locale);
 const homeUrl = locale === "en" ? "/en/" : "/";
 const frUrl = `/projects/${project.slug}/`;
 const enUrl = `/en/projects/${project.slug}/`;
+const stacks = project.aiStack
+  ? [
+      { title: t("case.aiStack"), items: project.aiStack, projectAccent: true },
+      { title: t("case.appStack"), items: project.stack, projectAccent: false },
+    ]
+  : [{ title: t("case.stack"), items: project.stack, projectAccent: false }];
 
 // Rend les liens markdown [label](url) présents dans les textes des études de cas
 function renderLinks(text: string): string {
@@ -30,7 +37,10 @@ function renderLinks(text: string): string {
 }
 ---
 
-<article class="flex w-full max-w-xl flex-col gap-10">
+<article
+  class="flex w-full max-w-xl flex-col gap-10"
+  style={`--project-accent: ${project.accent}`}
+>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between gap-4">
       <a
@@ -131,6 +141,14 @@ function renderLinks(text: string): string {
     }
   </div>
 
+  {
+    project.slug === "dropshot-coaching" && (
+      <div class="project-accent">
+        <DropshotPipeline locale={locale} />
+      </div>
+    )
+  }
+
   <section class="flex flex-col gap-3">
     <h2 class="font-manrope text-heading text-lg font-semibold">
       {t("case.achievements")}
@@ -151,14 +169,23 @@ function renderLinks(text: string): string {
 
   {project.slug === "wetennix" && <WetennixArchitecture locale={locale} />}
 
-  <section class="flex flex-col gap-3">
-    <h2 class="font-manrope text-heading text-lg font-semibold">
-      {t("case.stack")}
-    </h2>
-    <div class="flex flex-wrap items-center gap-2 font-mono">
-      {project.stack.map((label) => <Badge>{label}</Badge>)}
-    </div>
-  </section>
+  {
+    stacks.map(({ title, items, projectAccent }) => (
+      <section
+        class:list={[
+          "flex flex-col gap-3",
+          { "project-accent": projectAccent },
+        ]}
+      >
+        <h2 class="font-manrope text-heading text-lg font-semibold">{title}</h2>
+        <div class="flex flex-wrap items-center gap-2 font-mono">
+          {items.map((label) => (
+            <Badge>{label}</Badge>
+          ))}
+        </div>
+      </section>
+    ))
+  }
 
   {
     project.url && (
@@ -168,3 +195,19 @@ function renderLinks(text: string): string {
     )
   }
 </article>
+
+<style>
+  .project-accent {
+    --theme-accent: var(--project-accent);
+    --theme-accent-text: color-mix(
+      in srgb,
+      var(--project-accent) 44%,
+      var(--theme-heading)
+    );
+    --diagram-accent: var(--theme-accent-text);
+  }
+
+  :global([data-theme="dark"]) .project-accent {
+    --theme-accent-text: var(--project-accent);
+  }
+</style>
