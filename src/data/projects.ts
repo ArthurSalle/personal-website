@@ -281,8 +281,8 @@ export const caseStudies: CaseStudy[] = [
       en: "Teamz connects clubs, players and coaches, helping clubs recruit and players and coaches find opportunities in tennis and padel.",
     },
     role: {
-      fr: "Développement fullstack de la plateforme depuis sa V1, puis évolution vers une V2 intégrant de nouveaux parcours de recrutement, un modèle freemium et une modernisation de l'architecture technique. La V2 est en production depuis le 11 novembre 2026.",
-      en: "I worked across the stack from the first version and helped develop V2, which introduced new recruitment flows, a freemium model and an updated architecture. V2 has been live since November 11, 2026.",
+      fr: "Développement fullstack de la plateforme depuis sa V1, puis évolution vers une V2 intégrant de nouveaux parcours de recrutement, un modèle freemium et une modernisation de l'architecture technique.",
+      en: "I worked across the stack from the first version and helped develop V2, which introduced new recruitment flows, a freemium model and an updated architecture.",
     },
     achievements: [
       {
@@ -307,8 +307,8 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: {
-          fr: "Modernisation de l'architecture",
-          en: "Architecture modernization",
+          fr: "Modernisation de l'API",
+          en: "API modernization",
         },
         description: {
           fr: "Migration de JStack vers tRPC, simplification de la couche API et partage des contrats typés entre le frontend et le backend.",
