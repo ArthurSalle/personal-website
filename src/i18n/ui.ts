@@ -7,10 +7,10 @@ export type LocalizedList = Record<Locale, string[]>;
 
 export const ui = {
   en: {
-    "meta.title": "Arthur Sallé | Product Engineer · Fullstack TypeScript",
     "meta.description":
-      "Arthur Sallé, product engineer based in Angers, France. I design and ship products end-to-end, from the first workshop to production.",
-    "header.role": "Product Engineer · Fullstack TypeScript",
+      "Product Engineer based in Angers, France. I build web and mobile applications and integrate AI features.",
+    "header.title": "Full-Stack TypeScript Developer",
+    "header.subtitle": "Product Engineer · Web, Mobile & AI",
     "header.available": "Available",
     "header.greeting": "Hello 👋",
     "header.bio1":
@@ -47,10 +47,10 @@ export const ui = {
     "contact.email": "Send me an email",
   },
   fr: {
-    "meta.title": "Arthur Sallé | Product Engineer · Fullstack TypeScript",
     "meta.description":
-      "Arthur Sallé, product engineer basé à Angers. Je conçois et livre des produits de bout en bout, du premier workshop jusqu'à la production.",
-    "header.role": "Product Engineer · Fullstack TypeScript",
+      "Product Engineer basé à Angers. Je développe des applications web et mobiles et j’intègre des fonctionnalités d’IA.",
+    "header.title": "Développeur Fullstack TypeScript",
+    "header.subtitle": "Product Engineer · Web, Mobile & IA",
     "header.available": "Disponible",
     "header.greeting": "Hello 👋",
     "header.bio1":

@@ -18,15 +18,17 @@ const enPath = pathname.startsWith("/en/") ? pathname : `/en${pathname}`;
 const canonicalUrl = new URL(pathname, site).href;
 const frUrl = new URL(frPath, site).href;
 const enUrl = new URL(enPath, site).href;
-const socialImageUrl = new URL("/c-og-img.webp", site).href;
-const socialImageAlt = `${profileName}, Product Engineer`;
+const socialImageUrl = new URL("/og-img.png", site).href;
+const socialImageAlt = `${profileName}, Fullstack TypeScript Developer. Product Engineer · Web, Mobile & AI`;
 
 type Props = {
   project?: Pick<CaseStudy, "title" | "tagline" | "context">;
 };
 
 const { project } = Astro.props;
-const title = project ? `${project.title} | ${profileName}` : t("meta.title");
+const title = project
+  ? `${project.title} | ${profileName}`
+  : `${profileName} | ${t("header.title")}`;
 const description = project
   ? (project.context ?? project.tagline)[locale]
   : t("meta.description");
@@ -54,8 +56,9 @@ const structuredData = {
         mainEntity: {
           ...person,
           url: new URL("/", site).href,
-          jobTitle: t("header.role"),
+          jobTitle: t("header.title"),
           description: [
+            `${t("header.subtitle")}.`,
             t("header.bio1"),
             t("header.bio3"),
             t("header.bio5"),

@@ -30,7 +30,7 @@ export const GET: APIRoute = ({ site }) => {
   });
 
   const content = [
-    `# ${profileName} | ${t("header.role")}`,
+    `# ${profileName} | ${t("header.title")}`,
     "",
     `> ${t("header.bio1")} ${t("header.bio5")}`,
     "",
