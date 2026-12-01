@@ -181,8 +181,8 @@ export const caseStudies: CaseStudy[] = [
     },
     accent: "#a3e635",
     tagline: {
-      fr: "Coaching tennis personnalisé par analyse vidéo.\nApplication iOS et Android en bêta.",
-      en: "Personalized tennis coaching through video analysis.\niOS and Android app in beta.",
+      fr: "Coaching tennis personnalisé par analyse vidéo.\nApplication iOS et Android en bêta",
+      en: "Personalized tennis coaching through video analysis.\niOS and Android app in beta",
     },
     context: {
       fr: "Application de coaching permettant aux joueurs de tennis d'analyser leurs gestes techniques, de recevoir des conseils personnalisés et de suivre leur progression.",
@@ -282,8 +282,8 @@ export const caseStudies: CaseStudy[] = [
     },
     accent: "#FE5000",
     tagline: {
-      fr: "Plateforme de recrutement dédiée au tennis et au padel.",
-      en: "A recruitment platform for tennis and padel.",
+      fr: "Plateforme de recrutement dédiée au tennis et au padel",
+      en: "A recruitment platform for tennis and padel",
     },
     context: {
       fr: "Plateforme de mise en relation entre clubs, joueurs et coachs, facilitant le recrutement et la recherche d'opportunités dans le tennis et le padel.",
