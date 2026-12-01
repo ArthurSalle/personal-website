@@ -1,7 +1,12 @@
 import type { APIRoute } from "astro";
 
 import { experiences } from "@/data/experiences";
-import { cvPath, professionalLinks, profileName, skills } from "@/data/profile";
+import {
+  cvPaths,
+  professionalLinks,
+  profileName,
+  skills,
+} from "@/data/profile";
 import { caseStudies } from "@/data/projects";
 import { useTranslations } from "@/i18n/ui";
 
@@ -45,7 +50,8 @@ export const GET: APIRoute = ({ site }) => {
     "",
     `- [English portfolio](${englishHome})`,
     `- [French portfolio](${new URL("/", site)})`,
-    `- [CV in French (PDF)](${new URL(cvPath, site)})`,
+    `- [CV in English (PDF)](${new URL(cvPaths.en, site)})`,
+    `- [CV in French (PDF)](${new URL(cvPaths.fr, site)})`,
     ...professionalLinks.map(({ name, url }) => `- [${name}](${url})`),
     "",
   ];

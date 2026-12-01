@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 
 import profilePic from "@/assets/c-arthur.webp";
-import { cvPath, professionalLinks, profileName } from "@/data/profile";
+import { cvPaths, professionalLinks, profileName } from "@/data/profile";
 import { getLocale, useTranslations } from "@/i18n/ui";
 import LinkButton from "./ui/link-button.astro";
 import ThemeToggle from "./ui/theme-toggle.astro";
@@ -76,7 +76,7 @@ const otherLocale = locale === "fr" ? "en" : "fr";
           <LinkButton href={url}>{name}</LinkButton>
         ))
       }
-      <LinkButton href={cvPath}>CV</LinkButton>
+      <LinkButton href={cvPaths[locale]}>CV</LinkButton>
     </div>
   </div>
 </header>

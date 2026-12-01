@@ -1,5 +1,8 @@
 export const profileName = "Arthur Sallé";
-export const cvPath = "/cv-arthur-salle.pdf";
+export const cvPaths = {
+  fr: "/cv-arthur-salle.pdf",
+  en: "/cv-arthur-salle-en.pdf",
+};
 
 export const professionalLinks = [
   { name: "LinkedIn", url: "https://www.linkedin.com/in/arthursalle/" },
