@@ -2,12 +2,14 @@
 import { Image } from "astro:assets";
 
 import profilePic from "@/assets/c-arthur.webp";
+import { cvPath, professionalLinks, profileName } from "@/data/profile";
 import { getLocale, useTranslations } from "@/i18n/ui";
 import LinkButton from "./ui/link-button.astro";
 import ThemeToggle from "./ui/theme-toggle.astro";
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
+const otherLocale = locale === "fr" ? "en" : "fr";
 ---
 
 <header class="flex w-full max-w-xl flex-col gap-12">
@@ -17,7 +19,7 @@ const t = useTranslations(locale);
     <div class="flex items-center gap-4">
       <Image
         src={profilePic}
-        alt="Arthur Sallé"
+        alt=""
         width={160}
         format="webp"
         loading="eager"
@@ -26,9 +28,9 @@ const t = useTranslations(locale);
       />
       <div class="font-manrope">
         <h1 class="text-heading text-2xl font-medium md:text-3xl">
-          Arthur Sallé
+          {profileName}
         </h1>
-        <h2 class="text-muted md:text-lg">{t("header.role")}</h2>
+        <p class="text-muted md:text-lg">{t("header.role")}</p>
         <span
           class="mt-1.5 flex w-fit items-center gap-1.5 rounded-full border border-emerald-600/30 bg-emerald-600/10 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-400"
         >
@@ -48,6 +50,9 @@ const t = useTranslations(locale);
     <nav class="text-muted flex items-center justify-end gap-1 text-sm">
       <a
         href={locale === "fr" ? "/en/" : "/"}
+        hreflang={otherLocale}
+        lang={otherLocale}
+        aria-label={otherLocale === "en" ? "English" : "Français"}
         class="hover:text-heading rounded px-1.5 py-0.5 transition-colors duration-200"
         >{locale === "fr" ? "EN" : "FR"}</a
       >
@@ -66,14 +71,12 @@ const t = useTranslations(locale);
     </div>
 
     <div class="flex flex-wrap items-center gap-3">
-      <LinkButton href="https://www.linkedin.com/in/arthursalle/"
-        >LinkedIn</LinkButton
-      >
-      <LinkButton href="https://www.malt.fr/profile/arthursalle"
-        >Malt</LinkButton
-      >
-      <LinkButton href="https://github.com/ArthurSalle">GitHub</LinkButton>
-      <LinkButton href="/cv-arthur-salle.pdf">CV</LinkButton>
+      {
+        professionalLinks.map(({ name, url }) => (
+          <LinkButton href={url}>{name}</LinkButton>
+        ))
+      }
+      <LinkButton href={cvPath}>CV</LinkButton>
     </div>
   </div>
 </header>

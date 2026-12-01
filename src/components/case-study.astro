@@ -22,6 +22,7 @@ const t = useTranslations(locale);
 const homeUrl = locale === "en" ? "/en/" : "/";
 const frUrl = `/projects/${project.slug}/`;
 const enUrl = `/en/projects/${project.slug}/`;
+const otherLocale = locale === "fr" ? "en" : "fr";
 const stacks = project.aiStack
   ? [
       { title: t("case.aiStack"), items: project.aiStack, projectAccent: true },
@@ -53,6 +54,9 @@ function renderLinks(text: string): string {
       <nav class="text-muted flex items-center gap-1 text-sm">
         <a
           href={locale === "fr" ? enUrl : frUrl}
+          hreflang={otherLocale}
+          lang={otherLocale}
+          aria-label={otherLocale === "en" ? "English" : "Français"}
           class="hover:text-heading rounded px-1.5 py-0.5 transition-colors duration-200"
           >{locale === "fr" ? "EN" : "FR"}</a
         >
@@ -87,7 +91,7 @@ function renderLinks(text: string): string {
           />
           <Image
             src={project.image}
-            alt={project.title}
+            alt={project.imageAlt?.[locale] ?? ""}
             width={1100}
             format="webp"
             loading="eager"

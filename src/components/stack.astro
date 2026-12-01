@@ -1,42 +1,18 @@
 ---
+import { skills } from "@/data/profile";
 import { getLocale, useTranslations } from "@/i18n/ui";
 import Badge from "./ui/badge.astro";
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
-
-const labels = [
-  "TypeScript",
-  "Node.js",
-  "React",
-  "React Native",
-  "Expo",
-  "tRPC",
-  "PostgreSQL",
-  "Drizzle",
-  "Redis",
-  "WebSocket",
-  "Convex",
-  "Cloudflare",
-  "Railway",
-  "CI/CD",
-  "LLM Integration",
-  "Embeddings",
-  "Vector Search",
-  "RAG",
-  "AI Memory",
-  "Tool Calling",
-  "AI Workflows",
-  "Structured Outputs",
-];
 ---
 
-<div class="flex w-full max-w-xl flex-col gap-4">
-  <h2 class="font-manrope text-heading text-lg font-semibold">
+<section class="flex w-full max-w-xl flex-col gap-4" aria-labelledby="skills">
+  <h2 id="skills" class="font-manrope text-heading text-lg font-semibold">
     {t("stack.title")}
   </h2>
 
   <div class="flex flex-wrap items-center gap-2 font-mono">
-    {labels.map((label) => <Badge>{label}</Badge>)}
+    {skills.map((skill) => <Badge>{skill}</Badge>)}
   </div>
-</div>
+</section>

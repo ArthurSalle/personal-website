@@ -14,10 +14,7 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 ---
 
-<Layout
-  title={`${project.title} | Arthur Sallé`}
-  description={project.tagline.fr}
->
+<Layout project={project}>
   <main
     class="mx-auto flex flex-col items-center gap-16 px-4 pt-12 pb-4 md:pt-20"
   >

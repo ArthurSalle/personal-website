@@ -19,6 +19,7 @@ export type CaseStudy = {
     googlePlay: string;
   };
   image?: ImageMetadata;
+  imageAlt?: LocalizedText;
   /** Rendu de l'image : capture encadrée (défaut) ou visuel posé en tuile */
   preview?: "screenshot" | "art";
   /** Image de la carte, si elle diffère de celle de l'étude de cas */
@@ -51,6 +52,10 @@ export const caseStudies: CaseStudy[] = [
         "https://play.google.com/store/apps/details?id=com.wetennix.fantasygame",
     },
     image: WetennixPreview,
+    imageAlt: {
+      fr: "Page d’accueil de WeTennix avec un aperçu des tournois dans l’application mobile",
+      en: "WeTennix homepage with a preview of tournaments in the mobile app",
+    },
     accent: "#2563eb",
     label: {
       en: "iOS & Android",
@@ -174,6 +179,10 @@ export const caseStudies: CaseStudy[] = [
     title: "Dropshot Coaching",
     url: "https://dropshot-coaching.com/",
     image: DropshotPreview,
+    imageAlt: {
+      fr: "Page d’accueil de Dropshot Coaching avec un aperçu du coaching vidéo sur mobile",
+      en: "Dropshot Coaching homepage with a preview of video coaching on mobile",
+    },
     accent: "#a3e635",
     tagline: {
       fr: "Coaching tennis personnalisé à partir d'analyses vidéo.",
@@ -271,6 +280,10 @@ export const caseStudies: CaseStudy[] = [
     title: "Teamz Tennis",
     url: "https://www.teamz-tennis.com/",
     image: TeamzPreview,
+    imageAlt: {
+      fr: "Page d’accueil de Teamz Tennis avec un aperçu de l’annuaire des joueurs",
+      en: "Teamz Tennis homepage with a preview of the player directory",
+    },
     accent: "#FE5000",
     tagline: {
       fr: "Plateforme de recrutement dédiée au tennis et au padel.",
@@ -374,6 +387,10 @@ export const caseStudies: CaseStudy[] = [
     title: "voilà eSIM",
     url: "https://voilacreators.com/",
     image: VoilaPreview,
+    imageAlt: {
+      fr: "Page d’accueil de voilà présentant son offre eSIM",
+      en: "Voilà homepage presenting its eSIM service",
+    },
     accent: "#fc3838",
     tagline: {
       en: "Visual overhaul of the creator dashboard",
@@ -384,8 +401,8 @@ export const caseStudies: CaseStudy[] = [
       en: "Before voilà focused on eSIMs, creators used its dashboard to publish travel guides.",
     },
     role: {
-      fr: "J’ai pris en charge la refonte front-end au sein de l’équipe existante.",
-      en: "I handled the front-end redesign as part of the existing team.",
+      fr: "Développement frontend au sein de l'équipe existante, avec la refonte du parcours de création de guides de voyage et l'intégration des nouvelles interfaces à l'architecture existante.",
+      en: "I worked as a frontend developer on the existing team, redesigning the travel guide creation flow and integrating the new screens into the existing architecture.",
     },
     achievements: [
       {
@@ -405,34 +422,62 @@ export const caseStudies: CaseStudy[] = [
     slug: "peer2park",
     title: "Peer2Park",
     image: P2Preview,
+    imageAlt: {
+      fr: "Page d’accueil de Peer2Park avec le formulaire de recherche de places à Dubaï",
+      en: "Peer2Park homepage with a form for finding parking spaces in Dubai",
+    },
     accent: "#8aa5f6",
     tagline: {
       en: "P2P parking marketplace in Dubai",
       fr: "Marketplace P2P de parking à Dubaï",
     },
+    context: {
+      fr: "Marketplace permettant aux particuliers de proposer et de rechercher des places de parking à Dubaï.",
+      en: "A marketplace where individuals can list and find parking spaces in Dubai.",
+    },
     role: {
-      fr: "J’ai développé la plateforme de location de bout en bout, avec une recherche de places sur carte.",
-      en: "I built the parking rental platform end to end, including map-based search.",
+      fr: "Conception et développement fullstack de la plateforme de location.",
+      en: "I designed and built the parking rental platform as a full-stack developer.",
     },
     achievements: [
       {
         title: {
-          fr: "Annonces et paiements",
-          en: "Listings and payments",
+          fr: "Recherche géolocalisée",
+          en: "Location-based search",
         },
         description: {
-          fr: "Les annonces sont vérifiées avant publication, et Stripe gère les paiements liés aux annonces et à leur mise en avant.",
-          en: "Listings are reviewed before publication. Stripe handles payments for paid listings and boosts.",
+          fr: "Développement d'une recherche de places de parking sur carte avec Google Maps.",
+          en: "I built a map-based parking search using Google Maps.",
         },
       },
       {
         title: {
-          fr: "Version bilingue",
-          en: "Bilingual experience",
+          fr: "Annonces et modération",
+          en: "Listings and moderation",
         },
         description: {
-          fr: "J’ai livré une interface en anglais et en arabe, avec une mise en page de droite à gauche.",
-          en: "I shipped the interface in English and Arabic, with right-to-left support.",
+          fr: "Gestion du cycle de publication des annonces, avec validation avant leur mise en ligne.",
+          en: "I built a publishing workflow that requires approval before listings go live.",
+        },
+      },
+      {
+        title: {
+          fr: "Paiements",
+          en: "Payments",
+        },
+        description: {
+          fr: "Intégration de Stripe pour la publication et la mise en avant des annonces.",
+          en: "I integrated Stripe to take payments for publishing and promoting listings.",
+        },
+      },
+      {
+        title: {
+          fr: "Internationalisation",
+          en: "Internationalization",
+        },
+        description: {
+          fr: "Développement d'une interface bilingue anglais-arabe avec prise en charge du RTL (Right-to-Left).",
+          en: "I built an English and Arabic interface with right-to-left (RTL) support.",
         },
       },
     ],
@@ -451,6 +496,10 @@ export const caseStudies: CaseStudy[] = [
     title: "Vigie",
     url: "https://github.com/ArthurSalle/vigie",
     image: VigiePreview,
+    imageAlt: {
+      fr: "Menu macOS de Vigie listant les serveurs de développement et leurs ports",
+      en: "Vigie’s macOS menu listing development servers and their ports",
+    },
     cardImage: VigieIcon,
     cardPreview: "art",
     accent: "#a78bfa",
@@ -488,6 +537,10 @@ export const caseStudies: CaseStudy[] = [
     slug: "pepper",
     title: "Pepper",
     image: PepperPreview,
+    imageAlt: {
+      fr: "Logo de Pepper représentant des notes dans une bulle de discussion",
+      en: "Pepper logo showing notes inside a speech bubble",
+    },
     preview: "art",
     accent: "#34d399",
     label: {

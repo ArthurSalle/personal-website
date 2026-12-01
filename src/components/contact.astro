@@ -7,8 +7,8 @@ const t = useTranslations(locale);
 const email = "arthur.salle95@gmail.com";
 ---
 
-<div class="flex w-full max-w-xl flex-col gap-4">
-  <h2 class="font-manrope text-heading text-lg font-semibold">
+<section class="flex w-full max-w-xl flex-col gap-4" aria-labelledby="contact">
+  <h2 id="contact" class="font-manrope text-heading text-lg font-semibold">
     {t("contact.title")}
   </h2>
 
@@ -20,4 +20,4 @@ const email = "arthur.salle95@gmail.com";
       >{t("contact.email")}</a
     >.
   </p>
-</div>
+</section>

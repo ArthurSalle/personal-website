@@ -6,20 +6,26 @@ const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 ---
 
-<div class="flex w-full max-w-xl flex-col gap-4">
-  <h2 class="font-manrope text-heading text-lg font-semibold">
+<section
+  class="flex w-full max-w-xl flex-col gap-4"
+  aria-labelledby="experience"
+>
+  <h2 id="experience" class="font-manrope text-heading text-lg font-semibold">
     {t("xp.title")}
   </h2>
 
   <div class="flex flex-col gap-2">
     {
       experiences.map((xp) => (
-        <div class="border-border flex flex-col gap-2 rounded-xl border p-4">
+        <article
+          id={xp.id}
+          class="border-border flex flex-col gap-2 rounded-xl border p-4"
+        >
           <div class="flex justify-between gap-4">
             <div class="flex flex-col">
-              <span class="font-manrope text-heading font-medium">
+              <h3 class="font-manrope text-heading font-medium">
                 {xp.role[locale]}
-              </span>
+              </h3>
               {xp.url ? (
                 <a
                   href={xp.url}
@@ -47,12 +53,20 @@ const t = useTranslations(locale);
               )}
             </div>
             <div class="flex shrink-0 flex-col items-end text-sm">
-              <span>{xp.period[locale]}</span>
+              <span>
+                <time datetime={String(xp.startYear)}>{xp.startYear}</time>
+                {" - "}
+                {xp.endYear ? (
+                  <time datetime={String(xp.endYear)}>{xp.endYear}</time>
+                ) : (
+                  t("xp.present")
+                )}
+              </span>
             </div>
           </div>
           <p class="text-body text-sm">{xp.description[locale]}</p>
-        </div>
+        </article>
       ))
     }
   </div>
-</div>
+</section>

@@ -8,8 +8,8 @@ const t = useTranslations(locale);
 const basePath = locale === "en" ? "/en/projects" : "/projects";
 ---
 
-<div class="flex w-full max-w-xl flex-col gap-4">
-  <h2 class="font-manrope text-heading text-lg font-semibold">
+<section class="flex w-full max-w-xl flex-col gap-4" aria-labelledby="projects">
+  <h2 id="projects" class="font-manrope text-heading text-lg font-semibold">
     {t("projects.title")}
   </h2>
 
@@ -30,4 +30,4 @@ const basePath = locale === "en" ? "/en/projects" : "/projects";
       ))
     }
   </div>
-</div>
+</section>

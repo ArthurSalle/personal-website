@@ -14,7 +14,7 @@ export const ui = {
     "header.available": "Available",
     "header.greeting": "Hello 👋",
     "header.bio1":
-      "I'm a full-stack TypeScript developer with six years of experience and a product-focused approach.",
+      "I'm a full-stack TypeScript developer with five years of experience and a product-focused approach.",
     "header.bio2":
       "I design and build web and mobile applications end to end, covering architecture, user interfaces, APIs, databases, third-party integrations, CI/CD and production deployment.",
     "header.bio3":
@@ -29,6 +29,7 @@ export const ui = {
     "projects.title": "Projects",
     "how.title": "How I work",
     "xp.title": "Experiences",
+    "xp.present": "Present",
     "case.context": "Context",
     "case.role": "My role",
     "case.metric": "Key figure",
@@ -53,7 +54,7 @@ export const ui = {
     "header.available": "Disponible",
     "header.greeting": "Hello 👋",
     "header.bio1":
-      "Je suis développeur Fullstack TypeScript avec six ans d'expérience et une approche orientée produit.",
+      "Je suis développeur Fullstack TypeScript avec cinq ans d'expérience et une approche orientée produit.",
     "header.bio2":
       "Je conçois et développe des applications web et mobiles de bout en bout : architecture, interfaces, API, bases de données, intégrations de services tiers, CI/CD et mise en production.",
     "header.bio3":
@@ -68,6 +69,7 @@ export const ui = {
     "projects.title": "Projets",
     "how.title": "Comment je travaille",
     "xp.title": "Expériences",
+    "xp.present": "Aujourd'hui",
     "case.context": "Contexte",
     "case.role": "Mon rôle",
     "case.metric": "Chiffre clé",

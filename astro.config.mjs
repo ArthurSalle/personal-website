@@ -5,7 +5,7 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://arthur-salle.fr",
+  site: "https://www.arthur-salle.fr",
   integrations: [sitemap()],
   i18n: {
     defaultLocale: "fr",
