@@ -1,5 +1,5 @@
 ---
-import { skills } from "@/data/profile";
+import { getSkills } from "@/data/profile";
 import { getLocale, useTranslations } from "@/i18n/ui";
 import Badge from "./ui/badge.astro";
 
@@ -13,6 +13,6 @@ const t = useTranslations(locale);
   </h2>
 
   <div class="flex flex-wrap items-center gap-2 font-mono">
-    {skills.map((skill) => <Badge>{skill}</Badge>)}
+    {getSkills(locale).map((skill) => <Badge>{skill}</Badge>)}
   </div>
 </section>

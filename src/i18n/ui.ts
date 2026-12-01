@@ -8,13 +8,13 @@ export type LocalizedList = Record<Locale, string[]>;
 export const ui = {
   en: {
     "meta.description":
-      "Product Engineer based in Angers, France. I build web and mobile applications and integrate AI features.",
-    "header.title": "Full-Stack TypeScript Developer",
+      "Fullstack TypeScript Developer based in Angers, France, with five years of experience building web and mobile products and integrating AI features.",
+    "header.title": "Fullstack TypeScript Developer",
     "header.subtitle": "Product Engineer · Web, Mobile & AI",
     "header.available": "Available",
     "header.greeting": "Hello 👋",
     "header.bio1":
-      "I'm a full-stack TypeScript developer with five years of experience and a product-focused approach.",
+      "I'm a fullstack TypeScript developer with five years of experience and a product-focused approach.",
     "header.bio2":
       "I design and build web and mobile applications end to end, covering architecture, user interfaces, APIs, databases, third-party integrations, CI/CD and production deployment.",
     "header.bio3":
@@ -28,7 +28,7 @@ export const ui = {
     "stack.title": "Stack & Skills",
     "projects.title": "Projects",
     "how.title": "How I work",
-    "xp.title": "Experiences",
+    "xp.title": "Experience",
     "xp.present": "Present",
     "case.context": "Context",
     "case.role": "My role",
@@ -48,7 +48,7 @@ export const ui = {
   },
   fr: {
     "meta.description":
-      "Product Engineer basé à Angers. Je développe des applications web et mobiles et j’intègre des fonctionnalités d’IA.",
+      "Développeur Fullstack TypeScript basé à Angers, avec cinq ans d’expérience sur des produits web et mobiles et dans l’intégration de fonctionnalités d’IA.",
     "header.title": "Développeur Fullstack TypeScript",
     "header.subtitle": "Product Engineer · Web, Mobile & IA",
     "header.available": "Disponible",

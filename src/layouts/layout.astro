@@ -3,7 +3,7 @@ import "../global.css";
 
 import Analytics from "@vercel/analytics/astro";
 
-import { professionalLinks, profileName, skills } from "@/data/profile";
+import { getSkills, professionalLinks, profileName } from "@/data/profile";
 import type { CaseStudy } from "@/data/projects";
 import { getLocale, useTranslations } from "@/i18n/ui";
 
@@ -64,7 +64,7 @@ const structuredData = {
             t("header.bio5"),
           ].join(" "),
           sameAs: professionalLinks.map(({ url }) => url),
-          knowsAbout: skills,
+          knowsAbout: getSkills(locale),
         },
       }),
 };

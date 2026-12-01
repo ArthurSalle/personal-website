@@ -26,7 +26,7 @@ export type CaseStudy = {
   cardImage?: ImageMetadata;
   cardPreview?: "screenshot" | "art";
   accent: string;
-  /** Pastille affichée sur la carte et l'étude de cas (ex. « Projet perso ») */
+  /** Pastille affichée sur l’étude de cas (ex. « Projet perso ») */
   label?: LocalizedText;
   tagline: LocalizedText;
   context?: LocalizedText;
@@ -57,10 +57,6 @@ export const caseStudies: CaseStudy[] = [
       en: "WeTennix homepage with a preview of tournaments in the mobile app",
     },
     accent: "#2563eb",
-    label: {
-      en: "iOS & Android",
-      fr: "iOS & Android",
-    },
     tagline: {
       en: "Fantasy tennis app, live on the App Store and Google Play",
       fr: "Fantasy tennis, disponible sur l’App Store et Google Play",
@@ -71,13 +67,13 @@ export const caseStudies: CaseStudy[] = [
     },
     role: {
       fr: "J'ai pris en charge la refonte complète de la plateforme, du cadrage produit à la conception technique, en passant par le développement fullstack et la mise en production sur iOS et Android.",
-      en: "I took ownership of the platform rebuild, from product scoping and technical design to full-stack development and release on iOS and Android.",
+      en: "I took ownership of the platform rebuild, from product scoping and technical design to fullstack development and release on iOS and Android.",
     },
     metrics: {
       title: { fr: "WeTennix en chiffres", en: "WeTennix in numbers" },
       items: [
         {
-          value: { fr: "8 900+", en: "8,900+" },
+          value: { fr: "9 000+", en: "9,000+" },
           label: { fr: "Comptes enregistrés", en: "Registered accounts" },
         },
         {
@@ -185,8 +181,8 @@ export const caseStudies: CaseStudy[] = [
     },
     accent: "#a3e635",
     tagline: {
-      fr: "Coaching tennis personnalisé à partir d'analyses vidéo.",
-      en: "Personalized tennis coaching based on video analysis.",
+      fr: "Coaching tennis personnalisé par analyse vidéo.\nApplication iOS et Android en bêta.",
+      en: "Personalized tennis coaching through video analysis.\niOS and Android app in beta.",
     },
     context: {
       fr: "Application de coaching permettant aux joueurs de tennis d'analyser leurs gestes techniques, de recevoir des conseils personnalisés et de suivre leur progression.",
@@ -437,7 +433,7 @@ export const caseStudies: CaseStudy[] = [
     },
     role: {
       fr: "Conception et développement fullstack de la plateforme de location.",
-      en: "I designed and built the parking rental platform as a full-stack developer.",
+      en: "I designed and built the parking rental platform as a fullstack developer.",
     },
     achievements: [
       {

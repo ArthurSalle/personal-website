@@ -1,11 +1,11 @@
 import type { APIRoute } from "astro";
 
-import { experiences } from "@/data/experiences";
+import { experiences, formatExperienceDate } from "@/data/experiences";
 import {
   cvPaths,
+  getSkills,
   professionalLinks,
   profileName,
-  skills,
 } from "@/data/profile";
 import { caseStudies } from "@/data/projects";
 import { useTranslations } from "@/i18n/ui";
@@ -17,16 +17,21 @@ export const GET: APIRoute = ({ site }) => {
   const t = useTranslations("en");
   const englishHome = new URL("/en/", site);
   const experienceLinks = experiences.map(
-    ({ id, role, company, startYear, endYear, description }) => {
+    ({ id, role, company, startDate, endDate, description }) => {
       const url = new URL(`#${id}`, englishHome);
-      const period = `${startYear} - ${endYear ?? t("xp.present")}`;
-      return `- [${company}, ${role.en} (${period})](${url}): ${description.en}`;
+      const start = formatExperienceDate(startDate, "en");
+      const end = endDate
+        ? formatExperienceDate(endDate, "en")
+        : t("xp.present");
+      const note = description ? `: ${description.en}` : "";
+      return `- [${role.en}, ${company} (${start} - ${end})](${url})${note}`;
     },
   );
   const projectLinks = caseStudies.map(({ slug, title, tagline, role }) => {
     const url = new URL(`/en/projects/${slug}/`, site);
-    const separator = /[.!?]$/.test(tagline.en) ? " " : ". ";
-    return `- [${title}](${url}): ${tagline.en}${separator}${role.en}`;
+    const summary = tagline.en.replaceAll("\n", " ");
+    const separator = /[.!?]$/.test(summary) ? " " : ". ";
+    return `- [${title}](${url}): ${summary}${separator}${role.en}`;
   });
 
   const content = [
@@ -36,7 +41,7 @@ export const GET: APIRoute = ({ site }) => {
     "",
     t("header.bio3"),
     "",
-    `Key skills include ${skills.join(", ")}.`,
+    `Key skills include ${getSkills("en").join(", ")}.`,
     "",
     "## Professional experience",
     "",

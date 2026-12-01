@@ -1,5 +1,5 @@
 ---
-import { experiences } from "@/data/experiences";
+import { experiences, formatExperienceDate } from "@/data/experiences";
 import { getLocale, useTranslations } from "@/i18n/ui";
 
 const locale = getLocale(Astro.currentLocale);
@@ -52,19 +52,25 @@ const t = useTranslations(locale);
                 <span class="text-sm">{xp.company}</span>
               )}
             </div>
-            <div class="flex shrink-0 flex-col items-end text-sm">
+            <div class="flex max-w-[45%] shrink-0 flex-col items-end text-right text-sm sm:max-w-none">
               <span>
-                <time datetime={String(xp.startYear)}>{xp.startYear}</time>
+                <time datetime={xp.startDate} class="whitespace-nowrap">
+                  {formatExperienceDate(xp.startDate, locale)}
+                </time>
                 {" - "}
-                {xp.endYear ? (
-                  <time datetime={String(xp.endYear)}>{xp.endYear}</time>
+                {xp.endDate ? (
+                  <time datetime={xp.endDate} class="whitespace-nowrap">
+                    {formatExperienceDate(xp.endDate, locale)}
+                  </time>
                 ) : (
                   t("xp.present")
                 )}
               </span>
             </div>
           </div>
-          <p class="text-body text-sm">{xp.description[locale]}</p>
+          {xp.description && (
+            <p class="text-body text-sm">{xp.description[locale]}</p>
+          )}
         </article>
       ))
     }

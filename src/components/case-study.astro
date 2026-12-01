@@ -77,7 +77,9 @@ function renderLinks(text: string): string {
           )
         }
       </div>
-      <p class="text-muted md:text-lg">{project.tagline[locale]}</p>
+      <p class="text-muted whitespace-pre-line md:text-lg">
+        {project.tagline[locale]}
+      </p>
     </div>
 
     {project.stores && <StoreLinks stores={project.stores} />}

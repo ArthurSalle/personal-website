@@ -6,37 +6,37 @@ export type HowIWorkStep = {
 };
 
 export const howIWorkIntro: LocalizedText = {
-  en: "I keep a close eye on how our tooling evolves and use AI code generation as leverage: shipping faster, and investing the time saved where it matters most, in the architecture, the product decisions and the business outcomes.",
-  fr: "Je suis de près l'évolution des outils du métier et je m'appuie sur la génération de code par IA comme levier : livrer plus vite, et investir le temps gagné là où il compte le plus, l'architecture, les décisions produit et les enjeux business.",
+  en: "I like to understand what I'm building and why. I value team collaboration, simple solutions and short iterations.",
+  fr: "J'aime comprendre ce que je développe et pourquoi. Je privilégie les échanges avec l'équipe, les solutions simples et les itérations courtes.",
 };
 
 export const howIWorkSteps: HowIWorkStep[] = [
   {
-    title: { en: "Discovery", fr: "Cadrage" },
+    title: { en: "Understand", fr: "Comprendre" },
     description: {
-      en: "Everything starts with workshops with the client. I dig into the business, build the domain vocabulary and prioritize what really matters.",
-      fr: "Tout commence par des workshops avec le client. Je cherche à comprendre le métier, à poser le vocabulaire du domaine et à prioriser ce qui compte vraiment.",
+      en: "With the team, I clarify the user problem, business constraints and priorities.",
+      fr: "Avec l’équipe, je clarifie le besoin utilisateur, les contraintes métier et les priorités.",
     },
   },
   {
-    title: { en: "Spec & decisions", fr: "Spec & décisions" },
+    title: { en: "Design", fr: "Concevoir" },
     description: {
-      en: "I write a structured spec before any code, covering the scope and the documented product trade-offs, then break it down into Linear tickets. The product gets decided before it gets developed.",
-      fr: "J'écris une spec structurée avant de coder, avec le périmètre et les arbitrages produit documentés, puis je la découpe en tickets sur Linear. Le produit se décide avant de se développer.",
+      en: "I discuss user flows with designers and technical options with developers. Together, we agree on what to ship first.",
+      fr: "Je discute des parcours avec le design et des choix techniques avec les développeurs. On s’accorde sur une première version à livrer.",
     },
   },
   {
-    title: { en: "Ship", fr: "Ship" },
+    title: { en: "Build and ship", fr: "Développer et livrer" },
     description: {
-      en: "I move in short iterations all the way to production, with CI/CD and an early release. I'd rather have real feedback than frozen specs.",
-      fr: "J'avance par itérations courtes jusqu'à la production, avec du CI/CD et une mise en ligne tôt. Je préfère le feedback réel aux specs figées.",
+      en: "I work in small increments, with automated tests and code reviews. CI/CD helps us release regularly.",
+      fr: "Je développe par petits incréments, avec des tests automatisés et des revues de code. Le CI/CD facilite les mises en production régulières.",
     },
   },
   {
-    title: { en: "Iterate", fr: "Itération" },
+    title: { en: "Iterate", fr: "Itérer" },
     description: {
-      en: "Then I measure, listen to users and adjust. A shipped product is not a finished product.",
-      fr: "Ensuite je mesure, j'écoute les retours utilisateurs et j'ajuste. Un produit livré n'est pas un produit fini.",
+      en: "After release, I use feedback and usage data to help the team decide what to improve next.",
+      fr: "Après la mise en production, je m’appuie sur les retours utilisateurs et les données d’usage pour ajuster les priorités avec l’équipe.",
     },
   },
 ];

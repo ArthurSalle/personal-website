@@ -1,35 +1,56 @@
-import type { LocalizedText } from "@/i18n/ui";
+import { type Locale, type LocalizedText, ui } from "@/i18n/ui";
 
 export type Experience = {
   id: string;
   role: LocalizedText;
   company: string;
   url?: string;
-  startYear: number;
-  endYear?: number;
-  description: LocalizedText;
+  startDate: string;
+  endDate?: string;
+  description?: LocalizedText;
 };
+
+export function formatExperienceDate(date: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale, {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${date}-01T00:00:00Z`));
+}
 
 export const experiences: Experience[] = [
   {
-    id: "freelance-undefinedhq",
-    role: { en: "Product Engineer", fr: "Product Engineer" },
-    company: "Freelance · UndefinedHQ",
-    startYear: 2024,
+    id: "freelance",
+    role: {
+      en: ui.en["header.title"],
+      fr: ui.fr["header.title"],
+    },
+    company: "Freelance",
+    startDate: "2024-09",
     description: {
-      en: "I design and ship web and mobile products end-to-end: scoping, spec, development, production. Depending on the mission, I start from scratch or take over an existing product, on my own or within an existing team. I also work within UndefinedHQ, a collective of two developers and a designer: shared design work, peer code reviews, joint delivery.",
-      fr: "Je conçois et livre des produits web et mobile de bout en bout : cadrage, spec, développement, mise en production. Selon les missions, je pars de zéro ou je reprends un produit existant, en solo ou intégré à une équipe déjà en place. J'interviens aussi au sein d'UndefinedHQ, collectif de deux développeurs et un designer : conception partagée, revues de code croisées, livraison en commun.",
+      en: "I design and build web and mobile applications with founders, product designers, developers and AI specialists. I contribute to product scoping, technical decisions and production releases.",
+      fr: "Je conçois et développe des applications web et mobiles avec des fondateurs, des Product Designers, des développeurs et des spécialistes IA. J’interviens du cadrage produit à la mise en production, en passant par les choix techniques.",
     },
   },
   {
     id: "searocco-studio",
     role: { en: "Fullstack Developer", fr: "Développeur Fullstack" },
     company: "Searocco Studio",
-    startYear: 2022,
-    endYear: 2023,
+    startDate: "2022-01",
+    endDate: "2023-11",
     description: {
-      en: "Fullstack developer within a team of several developers, on existing codebases. That's where I built my working habits: code reviews, team processes, continuous delivery.",
-      fr: "Développeur fullstack au sein d'une équipe de plusieurs développeurs, sur des codebases existantes. C'est là que j'ai pris mes habitudes de travail : revues de code, process d'équipe, livraison en continu.",
+      en: "I worked with a team of developers on internal applications for Onepoint’s IT department to manage staff, equipment and workspaces.",
+      fr: "J’ai développé en équipe des applications internes pour la DSI de Onepoint, dédiées à la gestion des collaborateurs, du matériel et des espaces de travail.",
     },
+  },
+  {
+    id: "applyfuture",
+    role: {
+      en: "Web Developer (Internship)",
+      fr: "Développeur Web (stage)",
+    },
+    company: "ApplyFuture",
+    startDate: "2021-08",
+    endDate: "2021-11",
   },
 ];
